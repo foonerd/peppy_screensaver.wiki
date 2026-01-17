@@ -50,6 +50,23 @@ meter.y = 0
 | `right.origin.x/y` | Right channel needle origin |
 | `meter.x/y` | Meter position offset |
 
+### Mono (Single Channel) Meter
+
+For single meter display, use `channels = 1` and `mono.origin` instead of left/right:
+
+```ini
+channels = 1
+start.angle = 75
+stop.angle = -75
+mono.origin.x = 401
+mono.origin.y = 157
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `channels` | Set to `1` for mono |
+| `mono.origin.x/y` | Single needle origin position |
+
 ## Extended Configuration
 
 Enable extended features:

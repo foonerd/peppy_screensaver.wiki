@@ -9,26 +9,20 @@
 
 ## Standard Installation
 
+If previously installed, uninstall first:
+
+```bash
+cd ~
+rm -rf peppy_screensaver
+```
+
+Then install:
+
 ```bash
 git clone --depth=1 https://github.com/foonerd/peppy_screensaver.git
 cd peppy_screensaver
 volumio plugin install
 ```
-
-## Manual Installation
-
-If standard installation fails:
-
-```bash
-git clone --depth=1 https://github.com/foonerd/peppy_screensaver.git
-cd peppy_screensaver
-zip -r peppy_screensaver.zip .
-```
-
-Then install via Volumio UI:
-1. Settings > Plugins > Install from local file
-2. Select the zip file
-3. Wait for installation to complete
 
 ## Post-Installation
 
