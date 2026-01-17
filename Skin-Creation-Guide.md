@@ -1,0 +1,276 @@
+# Skin Creation Guide
+
+This guide covers creating custom PeppyMeter skins for Volumio.
+
+## File Structure
+
+Each skin resides in its own folder under the templates directory:
+
+```
+templates/
+  1280x720_MySkin/
+    meters.txt          # Configuration file (required)
+    background_bgr.png  # Background image
+    background_fgr.png  # Foreground overlay
+    needle.png          # VU meter needle
+    vinyl.png           # Vinyl disc (optional)
+    tonearm.png         # Tonearm (optional)
+    reel_left.png       # Left reel (optional)
+    reel_right.png      # Right reel (optional)
+    preview.png         # Preview image for UI
+```
+
+## Naming Convention
+
+Folder names should follow the pattern:
+```
+{resolution}_{name}
+```
+
+Examples:
+- `1280x720_MyTurntable`
+- `800x480_SimpleMeter`
+- `1920x1080_CassetteDeck`
+
+## Image Requirements
+
+### General
+
+- Format: PNG with transparency (32-bit RGBA)
+- Resolution: Match your target screen size
+- Color depth: 24-bit or 32-bit
+
+### Background (bgr.filename)
+
+- Full skin background
+- Opaque areas where meters display
+- Transparent areas not recommended (use fgr for overlays)
+
+### Foreground (fgr.filename)
+
+- Overlay elements drawn LAST (topmost layer)
+- Use transparency for see-through areas
+- Good for bezels, frames, glass effects
+
+### Needle (indicator.filename)
+
+- VU meter needle/indicator
+- Transparent background
+- Pivot point typically at bottom center or specified location
+- Oriented for 0-degree position
+
+### Vinyl Disc
+
+- Transparent background
+- Circular vinyl record image
+- Center should align with rotation center
+
+### Tonearm
+
+- Transparent background
+- Include headshell and cartridge
+- Pivot point defined in config
+
+### Cassette Reels
+
+- Transparent background
+- Hub and spokes visible
+- Center hub should align with rotation center
+
+## Coordinate System
+
+- Origin (0,0) is TOP-LEFT corner
+- X increases rightward
+- Y increases downward
+- Angles: 0 = RIGHT, negative = clockwise
+
+```
+(0,0) -------- X+ -------->
+  |
+  |
+  Y+
+  |
+  |
+  v
+```
+
+## Z-Order (Render Layers)
+
+Bottom to top:
+
+1. **Background** (bgr.filename)
+2. **Meters/Spectrum** - VU needles and spectrum bars
+3. **Reels** - Cassette reels
+4. **Vinyl** - Turntable disc
+5. **Album Art** - Cover image
+6. **Tonearm** - Turntable arm
+7. **Text/Metadata** - Track info, time
+8. **Foreground** (fgr.filename)
+
+Design your images knowing this layer order.
+
+## Creating a Basic VU Meter Skin
+
+### Step 1: Design Background
+
+Create `background_bgr.png` with:
+- VU meter scales/faces
+- Decorative elements
+- Album art placeholder area (if desired)
+
+### Step 2: Create Needle
+
+Create `needle.png`:
+- Needle pointing at 0-degree reference
+- Transparent background
+- Note pivot point location
+
+### Step 3: Configure meters.txt
+
+```ini
+[My VU Meter]
+meter.type = circular
+channels = 2
+ui.refresh.period = 0.033
+bgr.filename = background_bgr.png
+fgr.filename = 
+indicator.filename = needle.png
+steps.per.degree = 2
+start.angle = 45
+stop.angle = -45
+distance = 100
+left.origin.x = 200
+left.origin.y = 300
+right.origin.x = 600
+right.origin.y = 300
+meter.x = 0
+meter.y = 0
+```
+
+### Step 4: Add Extended Features
+
+```ini
+config.extend = True
+
+# Album art
+albumart.pos = 50,50
+albumart.dimension = 200,200
+
+# Track info
+playinfo.title.pos = 300,50,bold
+playinfo.artist.pos = 300,80,regular
+font.color = 255,255,255
+```
+
+## Creating a Turntable Skin
+
+### Required Elements
+
+1. Background with platter area
+2. Vinyl disc image
+3. Album art (as record label)
+4. Tonearm image
+5. Foreground overlay (optional)
+
+### Configuration
+
+```ini
+[My Turntable]
+meter.type = circular
+config.extend = True
+bgr.filename = turntable_bgr.png
+fgr.filename = turntable_fgr.png
+
+# Vinyl configuration
+vinyl.filename = vinyl_disc.png
+vinyl.pos = 100,50
+vinyl.center = 300,250
+vinyl.direction = cw
+
+# Album art as label
+albumart.pos = 200,150
+albumart.dimension = 200,200
+albumart.rotation = True
+albumart.rotation.speed = 1.5
+
+# Tonearm
+tonearm.filename = tonearm.png
+tonearm.pivot.screen = 550,100
+tonearm.pivot.image = 40,30
+tonearm.angle.rest = -70
+tonearm.angle.start = -45
+tonearm.angle.end = -15
+```
+
+## Creating a Cassette Skin
+
+### Required Elements
+
+1. Background with cassette body
+2. Left and right reel images
+3. VU meters or level indicators
+
+### Configuration
+
+```ini
+[My Cassette]
+meter.type = linear
+config.extend = True
+bgr.filename = cassette_bgr.png
+
+# Reels
+reel.left.filename = reel.png
+reel.left.pos = 100,150
+reel.left.center = 150,200
+reel.right.filename = reel.png
+reel.right.pos = 300,150
+reel.right.center = 350,200
+reel.rotation.speed = 2.0
+reel.direction = ccw
+```
+
+## Testing Your Skin
+
+1. Copy skin folder to templates directory
+2. Select skin in plugin settings
+3. Enable debug logging (verbose)
+4. Check `/tmp/peppy_debug.log` for errors
+5. Verify all images load correctly
+6. Test playback to see animations
+
+## Common Issues
+
+### Images Not Showing
+
+- Check filenames match exactly (case sensitive)
+- Verify PNG format and transparency
+- Check file paths in debug log
+
+### Wrong Rotation Center
+
+- Use image editor to find center coordinates
+- Center is screen coordinates, not image coordinates
+- Test with slow rotation speed first
+
+### Needle/Arm Orientation Wrong
+
+- Check angle values (0 = right, negative = clockwise)
+- Verify pivot point location in image
+- Adjust start/stop angles
+
+### Z-Order Problems
+
+- Elements appearing behind/in front incorrectly
+- Review Z-order documentation
+- Use fgr.filename for topmost overlay
+
+## Performance Tips
+
+- Optimize PNG file sizes
+- Use appropriate resolution for target device
+- Avoid very large transparent areas
+- Test on target hardware (Pi 3 vs Pi 5)
+
+## Example Skins
+
+Study existing skins in the templates folder for reference implementations of different styles.
