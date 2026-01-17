@@ -116,7 +116,7 @@ sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 
 ### High CPU Usage
 
-**Symptoms:** System sluggish, CPU > 50%
+**Symptoms:** System sluggish, CPU > 80%
 
 **Solutions:**
 
