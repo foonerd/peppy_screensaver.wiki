@@ -283,6 +283,294 @@ spectrum.pos = 100,300
 | `spectrum.size` | Width,height |
 | `spectrum.pos` | Position x,y |
 
+## Playback Indicators
+
+Indicators display Volumio playback control states. All indicators require `config.extend = True`.
+
+### Indicator Types
+
+| Indicator | States | Source |
+|-----------|--------|--------|
+| Volume | 0-100 | `pushState.volume` |
+| Mute | on/off | `pushState.mute` |
+| Shuffle | off/shuffle/infinity | `pushState.random` + infinity event |
+| Repeat | off/all/single | `pushState.repeat` + `repeatSingle` |
+| Play/Pause/Stop | play/pause/stop | `pushState.status` |
+| Progress | 0-100% | `pushState.seek` / `duration` |
+
+### Display Modes
+
+Indicators support two display modes:
+
+- **LED mode**: Colored shapes (circle/rectangle) with optional glow
+- **Icon mode**: PNG images per state with optional glow frame/edge
+
+### Mute Indicator
+
+LED mode:
+
+```ini
+mute.pos = 50,680
+mute.led = 16,16
+mute.led.shape = circle
+mute.led.color = 255,0,0,64,64,64
+mute.led.glow = 8
+mute.led.glow.intensity = 0.7
+mute.led.glow.color = 255,100,100,32,32,32
+```
+
+Icon mode:
+
+```ini
+mute.pos = 50,680
+mute.icon = mute_on.png,mute_off.png
+mute.icon.glow = 6
+mute.icon.glow.intensity = 0.6
+mute.icon.glow.color = 255,0,0,64,64,64
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `mute.pos` | Position x,y |
+| `mute.led` | LED size width,height (enables LED mode) |
+| `mute.led.shape` | Shape: `circle` or `rect` |
+| `mute.led.color` | Colors: on_r,on_g,on_b,off_r,off_g,off_b |
+| `mute.led.glow` | Glow radius in pixels (0 = no glow) |
+| `mute.led.glow.intensity` | Glow opacity 0.0-1.0 |
+| `mute.led.glow.color` | Glow colors (same format as led.color) |
+| `mute.icon` | Icon filenames: on.png,off.png (enables icon mode) |
+| `mute.icon.glow` | Icon glow radius |
+| `mute.icon.glow.intensity` | Icon glow opacity |
+| `mute.icon.glow.color` | Icon glow colors |
+
+### Shuffle Indicator
+
+Shuffle has 3 states: off (0), shuffle (1), infinity (2).
+
+LED mode (9 color values for 3 states):
+
+```ini
+shuffle.pos = 50,720
+shuffle.led = 16,16
+shuffle.led.shape = circle
+shuffle.led.color = 64,64,64,0,200,255,200,0,200
+```
+
+Icon mode:
+
+```ini
+shuffle.pos = 50,720
+shuffle.icon = shuffle_off.png,shuffle_on.png,shuffle_infinity.png
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `shuffle.led.color` | 9 values: off_rgb, shuffle_rgb, infinity_rgb |
+| `shuffle.icon` | 3 filenames: off.png,on.png,infinity.png |
+
+### Repeat Indicator
+
+Repeat has 3 states: off (0), all (1), single (2).
+
+```ini
+repeat.pos = 50,760
+repeat.led = 16,16
+repeat.led.shape = circle
+repeat.led.color = 64,64,64,0,255,0,255,200,0
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `repeat.led.color` | 9 values: off_rgb, all_rgb, single_rgb |
+| `repeat.icon` | 3 filenames: off.png,all.png,single.png |
+
+### Play/Pause/Stop Indicator
+
+Playstate has 3 states: stop (0), pause (1), play (2).
+
+```ini
+playstate.pos = 50,640
+playstate.led = 16,16
+playstate.led.shape = circle
+playstate.led.color = 64,64,64,255,200,0,0,255,0
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `playstate.led.color` | 9 values: stop_rgb, pause_rgb, play_rgb |
+| `playstate.icon` | 3 filenames: stop.png,pause.png,play.png |
+
+### Volume Indicator
+
+Volume supports multiple display styles.
+
+#### Numeric Style
+
+```ini
+volume.pos = 100,50
+volume.style = numeric
+volume.color = 255,255,255
+volume.font.size = 32
+```
+
+#### Procedural Slider (bar)
+
+```ini
+volume.pos = 100,50
+volume.dim = 200,20
+volume.style = slider
+volume.color = 0,200,255
+volume.bg.color = 40,40,40
+```
+
+#### Image-Based Slider (fader)
+
+```ini
+volume.pos = 580,150
+volume.dim = 50,350
+volume.style = slider
+volume.slider.track = fader_track.png
+volume.slider.tip = fader_tip.png
+volume.slider.orientation = vertical
+volume.slider.travel = 20,310
+volume.slider.tip.offset = 0,0
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `volume.slider.track` | Track/groove image (optional, may be in background) |
+| `volume.slider.tip` | Tip/handle image (required for image-based) |
+| `volume.slider.orientation` | `vertical` or `horizontal` |
+| `volume.slider.travel` | Pixel range start,end for tip movement |
+| `volume.slider.tip.offset` | Tip anchor offset x,y |
+
+Travel logic:
+- Vertical: volume 100% at travel[0] (top), 0% at travel[1] (bottom)
+- Horizontal: volume 0% at travel[0] (left), 100% at travel[1] (right)
+
+#### Knob Style
+
+```ini
+volume.pos = 100,100
+volume.dim = 80,80
+volume.style = knob
+volume.knob.image = volume_knob.png
+volume.knob.angle.start = 225
+volume.knob.angle.end = -45
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `volume.knob.image` | Knob image filename |
+| `volume.knob.angle.start` | Start angle at volume 0% (degrees) |
+| `volume.knob.angle.end` | End angle at volume 100% (degrees) |
+
+#### Arc Style
+
+```ini
+volume.pos = 100,100
+volume.dim = 80,80
+volume.style = arc
+volume.color = 0,255,100
+volume.bg.color = 50,50,50
+volume.arc.width = 8
+volume.arc.angle.start = 225
+volume.arc.angle.end = -45
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `volume.arc.width` | Arc stroke width in pixels |
+| `volume.arc.angle.start` | Start angle at volume 0% |
+| `volume.arc.angle.end` | End angle at volume 100% |
+
+### Progress Bar
+
+```ini
+progress.pos = 50,700
+progress.dim = 400,6
+progress.color = 0,200,255
+progress.bg.color = 40,40,40
+progress.border = 1
+progress.border.color = 100,100,100
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.pos` | Position x,y |
+| `progress.dim` | Width,height |
+| `progress.color` | Fill color r,g,b |
+| `progress.bg.color` | Background color r,g,b |
+| `progress.border` | Border width (0 = no border) |
+| `progress.border.color` | Border color r,g,b |
+
+### LED Glow Effect
+
+LED glow creates a soft luminescence around the indicator.
+
+| Parameter | Description |
+|-----------|-------------|
+| `*.led.glow` | Blur radius in pixels |
+| `*.led.glow.intensity` | Opacity 0.0-1.0 (default: 0.5) |
+| `*.led.glow.color` | Separate glow colors (optional, defaults to led.color) |
+
+### Icon Glow Effect
+
+Icon glow creates an edge or frame glow around PNG icons.
+
+| Parameter | Description |
+|-----------|-------------|
+| `*.icon.glow` | Blur radius in pixels |
+| `*.icon.glow.intensity` | Opacity 0.0-1.0 (default: 0.5) |
+| `*.icon.glow.color` | Glow colors per state |
+
+### Z-Order
+
+Indicators render after tonearm and before metadata text (step 6.5 in render order).
+
+### Complete Example
+
+```ini
+[MyTurntableSkin]
+config.extend = True
+
+# LED indicators (vertical stack)
+playstate.pos = 42,502
+playstate.led = 14,14
+playstate.led.shape = circle
+playstate.led.color = 64,64,64,255,200,0,0,220,0
+playstate.led.glow = 5
+playstate.led.glow.intensity = 0.6
+
+mute.pos = 42,540
+mute.led = 14,14
+mute.led.shape = circle
+mute.led.color = 220,50,50,64,64,64
+mute.led.glow = 5
+
+shuffle.pos = 42,578
+shuffle.led = 14,14
+shuffle.led.shape = circle
+shuffle.led.color = 64,64,64,0,200,255,200,0,200
+
+repeat.pos = 42,616
+repeat.led = 14,14
+repeat.led.shape = circle
+repeat.led.color = 64,64,64,0,220,0,220,180,0
+
+# Volume numeric display
+volume.pos = 835,145
+volume.style = numeric
+volume.color = 255,255,255
+volume.font.size = 28
+
+# Progress bar
+progress.pos = 900,700
+progress.dim = 350,4
+progress.color = 0,180,220
+progress.bg.color = 50,50,50
+```
+
 ## Deprecated Parameters
 
 The following are deprecated and will be removed:

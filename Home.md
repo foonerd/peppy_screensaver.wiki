@@ -4,7 +4,7 @@ VU meter and spectrum analyzer screensaver plugin for Volumio 4.x (Bookworm).
 
 ## Overview
 
-PeppyMeter Screensaver displays real-time audio visualizations including VU meters, spectrum analyzers, and animated turntable/cassette deck skins. The plugin captures audio data via ALSA and renders visualizations with album art, track info, and animated elements.
+PeppyMeter Screensaver displays real-time audio visualizations including VU meters, spectrum analyzers, and animated turntable/cassette deck skins. The plugin captures audio data via ALSA and renders visualizations with album art, track info, playback state indicators, and animated elements.
 
 ## Quick Links
 

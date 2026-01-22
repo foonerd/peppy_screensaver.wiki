@@ -229,6 +229,65 @@ reel.rotation.speed = 2.0
 reel.direction = ccw
 ```
 
+## Adding Playback Indicators
+
+Indicators display playback control states (volume, mute, shuffle, repeat, play/pause, progress).
+
+### LED Indicators
+
+Simple colored shapes with optional glow:
+
+```ini
+# Mute indicator - red when muted, gray when unmuted
+mute.pos = 50,680
+mute.led = 16,16
+mute.led.shape = circle
+mute.led.color = 255,0,0,64,64,64
+mute.led.glow = 6
+mute.led.glow.intensity = 0.6
+```
+
+### Icon Indicators
+
+PNG images per state:
+
+```ini
+# Play/Pause/Stop with custom icons
+playstate.pos = 50,640
+playstate.icon = stop.png,pause.png,play.png
+playstate.icon.glow = 4
+```
+
+### Volume Display
+
+Multiple styles available:
+
+```ini
+# Numeric
+volume.pos = 100,50
+volume.style = numeric
+volume.color = 255,255,255
+
+# Image-based fader
+volume.pos = 580,150
+volume.dim = 50,350
+volume.style = slider
+volume.slider.tip = fader_tip.png
+volume.slider.orientation = vertical
+volume.slider.travel = 20,310
+```
+
+### Progress Bar
+
+```ini
+progress.pos = 50,700
+progress.dim = 400,4
+progress.color = 0,200,255
+progress.bg.color = 40,40,40
+```
+
+See [[meters.txt-Reference]] for complete indicator parameter documentation.
+
 ## Testing Your Skin
 
 1. Copy skin folder to templates directory
