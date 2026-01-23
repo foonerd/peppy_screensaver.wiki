@@ -436,12 +436,24 @@ volume.bg.color = 40,40,40
 | `volume.style` | Must be `slider` |
 | `volume.color` | Fill color r,g,b (0-255 each) |
 | `volume.bg.color` | Background color r,g,b |
+| `volume.slider.orientation` | `vertical` or `horizontal` (optional, auto-detected from dim) |
 
 **Orientation Detection**
 
-Orientation is automatically determined from dimensions:
-- `width > height` = horizontal slider (fills left to right)
-- `height > width` = vertical slider (fills bottom to top)
+Orientation can be set explicitly or auto-detected from dimensions:
+
+```ini
+volume.slider.orientation = vertical
+```
+
+| Value | Fill Direction |
+|-------|----------------|
+| `vertical` | Bottom to top |
+| `horizontal` | Left to right |
+
+If not specified, orientation is auto-detected from `volume.dim`:
+- `height > width` = vertical (fills bottom to top)
+- `width > height` = horizontal (fills left to right)
 
 **Procedural vs Image-Based**
 
