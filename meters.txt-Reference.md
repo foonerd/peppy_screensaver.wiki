@@ -311,26 +311,32 @@ Indicators support two display modes:
 
 ### Mute Indicator
 
-LED mode:
+Mute has 3 states: off (0), on (1), zero (2).
+
+- **off**: volume > 0 and not muted
+- **on**: explicitly muted via toggle command
+- **zero**: volume = 0 (but not explicitly muted)
+
+LED mode (9 color values for 3 states):
 
 ```ini
 mute.pos = 50,680
 mute.led = 16,16
 mute.led.shape = circle
-mute.led.color = 255,0,0,64,64,64
+mute.led.color = 64,64,64,255,0,0,255,128,0
 mute.led.glow = 8
 mute.led.glow.intensity = 0.7
-mute.led.glow.color = 255,100,100,32,32,32
+mute.led.glow.color = 32,32,32,255,100,100,255,160,80
 ```
 
-Icon mode:
+Icon mode (3 icons):
 
 ```ini
 mute.pos = 50,680
-mute.icon = mute_on.png,mute_off.png
+mute.icon = mute_off.png,mute_on.png,mute_zero.png
 mute.icon.glow = 6
 mute.icon.glow.intensity = 0.6
-mute.icon.glow.color = 255,0,0,64,64,64
+mute.icon.glow.color = 64,64,64,255,0,0,255,128,0
 ```
 
 | Parameter | Description |
@@ -338,14 +344,16 @@ mute.icon.glow.color = 255,0,0,64,64,64
 | `mute.pos` | Position x,y |
 | `mute.led` | LED size width,height (enables LED mode) |
 | `mute.led.shape` | Shape: `circle` or `rect` |
-| `mute.led.color` | Colors: on_r,on_g,on_b,off_r,off_g,off_b |
+| `mute.led.color` | Colors for 3 states: off_r,g,b,on_r,g,b,zero_r,g,b |
 | `mute.led.glow` | Glow radius in pixels (0 = no glow) |
 | `mute.led.glow.intensity` | Glow opacity 0.0-1.0 |
-| `mute.led.glow.color` | Glow colors (same format as led.color) |
-| `mute.icon` | Icon filenames: on.png,off.png (enables icon mode) |
+| `mute.led.glow.color` | Glow colors (9 values for 3 states) |
+| `mute.icon` | Icon filenames: off.png,on.png,zero.png |
 | `mute.icon.glow` | Icon glow radius |
 | `mute.icon.glow.intensity` | Icon glow opacity |
-| `mute.icon.glow.color` | Icon glow colors |
+| `mute.icon.glow.color` | Icon glow colors (9 values for 3 states) |
+
+**Backward Compatibility:** If only 2 states are provided (6 color values or 2 icons), the zero state will use the on state appearance (clamped to highest available state).
 
 ### Shuffle Indicator
 
