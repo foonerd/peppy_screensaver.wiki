@@ -19,6 +19,27 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | Smooth Buffer | Audio smoothing buffer size |
 | Needle Cache | Cache rotated needle images (reduces CPU, uses more RAM) |
 
+## Playback Behavior
+
+Controls display persistence during pause and track changes.
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| Keep display active | Disabled/15s/30s/1min/2min/5min | 30s | Delay before display turns off after pause/stop |
+| Time display during persist | Freeze/Countdown | Freeze | What to show in time area when paused |
+
+### Keep Display Active
+
+Prevents screen flicker during track changes by keeping the display running briefly after playback stops. Volumio sends a stop-play sequence on next/prev, which would otherwise cause visible restart.
+
+- **Disabled**: Display stops immediately on pause/stop
+- **15s-5min**: Display remains active for selected duration
+
+### Time Display Modes
+
+- **Freeze**: Shows track time at moment of pause (default)
+- **Countdown**: Shows time until display turns off (orange color)
+
 ## Performance Settings
 
 | Setting | Range | Default | Description |

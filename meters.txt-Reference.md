@@ -427,12 +427,12 @@ volume.bg.color = 40,40,40
 
 ```ini
 volume.pos = 580,150
-volume.dim = 50,350
+volume.dim = 42,256
 volume.style = slider
 volume.slider.track = fader_track.png
 volume.slider.tip = fader_tip.png
 volume.slider.orientation = vertical
-volume.slider.travel = 20,310
+volume.slider.travel = 5,211
 volume.slider.tip.offset = 0,0
 ```
 
@@ -444,9 +444,52 @@ volume.slider.tip.offset = 0,0
 | `volume.slider.travel` | Pixel range start,end for tip movement |
 | `volume.slider.tip.offset` | Tip anchor offset x,y |
 
+**Travel Calculation**
+
+The travel parameter defines where the tip moves within the slider area. Values are relative to `volume.pos` and represent where the tip's top edge (vertical) or left edge (horizontal) sits.
+
+Formula for vertical slider:
+```
+travel[0] = top_padding
+travel[1] = slider_height - tip_height - bottom_padding
+```
+
+Example calculation:
+```
+Slider track image: 42px wide, 256px tall
+Tip image: 38px wide, 40px tall
+Desired padding: 5px top and bottom
+
+travel[0] = 5                       (top padding)
+travel[1] = 256 - 40 - 5 = 211      (height - tip - bottom padding)
+
+Result: volume.slider.travel = 5,211
+```
+
+Visual diagram:
+```
+volume.pos -----------+
+                      |
+5px padding ----------+
+travel[0]=5 -----> [tip] <- tip at 100% volume
+                      |
+                      |  <- tip slides in this range
+                      |
+travel[1]=211 ---> [tip] <- tip at 0% volume
+                   [   ]    (tip is 40px tall)
+5px padding ----------+
+dim ends at 256 ------+
+```
+
+![Vertical Slider Travel Reference](images/volume-slider-travel.png)
+
 Travel logic:
 - Vertical: volume 100% at travel[0] (top), 0% at travel[1] (bottom)
 - Horizontal: volume 0% at travel[0] (left), 100% at travel[1] (right)
+
+![Horizontal Slider Travel Reference](images/volume-slider-travel-horizontal.png)
+
+The tip is automatically centered horizontally (vertical slider) or vertically (horizontal slider) within the dim area.
 
 #### Knob Style
 
