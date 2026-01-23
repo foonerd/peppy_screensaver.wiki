@@ -508,6 +508,30 @@ volume.knob.angle.end = -45
 | `volume.knob.angle.start` | Start angle at volume 0% (degrees) |
 | `volume.knob.angle.end` | End angle at volume 100% (degrees) |
 
+**Angle Convention**
+
+- 0 degrees = pointing RIGHT (3 o'clock position)
+- Positive angles = counterclockwise rotation
+- Negative angles = clockwise rotation
+- 90 = up (12 o'clock), 180 = left (9 o'clock), -90 = down (6 o'clock)
+
+**Standard Knob Setup (270 degree sweep)**
+
+Most real-world knobs use a 270-degree sweep from 7 o'clock to 5 o'clock:
+- `angle.start = 225` (7 o'clock position, 0% volume)
+- `angle.end = -45` (5 o'clock position, 100% volume)
+
+The knob image rotates from start angle to end angle as volume increases from 0% to 100%.
+
+![Volume Knob Angle Reference](images/volume-knob-angle.png)
+
+**Knob Image Requirements**
+
+- Image should have indicator mark pointing RIGHT (0 degrees) in source file
+- Transparent PNG recommended
+- Will be rotated automatically based on volume level
+- Center of rotation is center of image
+
 #### Arc Style
 
 ```ini
