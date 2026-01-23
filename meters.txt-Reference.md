@@ -305,6 +305,8 @@ Indicators support two display modes:
 - **LED mode**: Colored shapes (circle/rectangle) with optional glow
 - **Icon mode**: PNG images per state with optional glow frame/edge
 
+![Playback Indicator Reference](images/playback-indicators.png)
+
 ### Mute Indicator
 
 LED mode:
@@ -630,6 +632,8 @@ LED glow creates a soft luminescence around the indicator.
 ### Icon Glow Effect
 
 Icon glow creates an edge or frame glow around PNG icons.
+
+![Icon Indicator Reference](images/icon-indicators.png)
 
 | Parameter | Description |
 |-----------|-------------|
