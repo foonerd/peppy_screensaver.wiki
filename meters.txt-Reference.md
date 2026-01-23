@@ -155,6 +155,8 @@ reel.direction = ccw
 
 Tonearm animates based on track progress.
 
+![Tonearm Reference](images/tonearm-reference.png)
+
 ```ini
 tonearm.filename = tonearm.png
 tonearm.pos = 727,129
