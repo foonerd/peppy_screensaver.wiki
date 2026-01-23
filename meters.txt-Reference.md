@@ -415,6 +415,8 @@ volume.font.size = 32
 
 #### Procedural Slider (bar)
 
+A simple filled bar indicator - no images required.
+
 ```ini
 volume.pos = 100,50
 volume.dim = 200,20
@@ -422,6 +424,26 @@ volume.style = slider
 volume.color = 0,200,255
 volume.bg.color = 40,40,40
 ```
+
+| Parameter | Description |
+|-----------|-------------|
+| `volume.pos` | Top-left position x,y |
+| `volume.dim` | Width,height of slider area |
+| `volume.style` | Must be `slider` |
+| `volume.color` | Fill color r,g,b (0-255 each) |
+| `volume.bg.color` | Background color r,g,b |
+
+**Orientation Detection**
+
+Orientation is automatically determined from dimensions:
+- `width > height` = horizontal slider (fills left to right)
+- `height > width` = vertical slider (fills bottom to top)
+
+**Procedural vs Image-Based**
+
+When no `volume.slider.tip` parameter is set, the slider renders as a procedural bar. Add slider image parameters (below) to use PNG-based fader style.
+
+![Procedural Volume Slider Reference](images/volume-slider-procedural.png)
 
 #### Image-Based Slider (fader)
 
@@ -534,22 +556,46 @@ The knob image rotates from start angle to end angle as volume increases from 0%
 
 #### Arc Style
 
+A curved gauge indicator - no images required.
+
 ```ini
 volume.pos = 100,100
-volume.dim = 80,80
+volume.dim = 160,160
 volume.style = arc
 volume.color = 0,255,100
 volume.bg.color = 50,50,50
-volume.arc.width = 8
+volume.arc.width = 12
 volume.arc.angle.start = 225
 volume.arc.angle.end = -45
 ```
 
 | Parameter | Description |
 |-----------|-------------|
+| `volume.pos` | Top-left position of bounding box |
+| `volume.dim` | Width,height of bounding box (use square for circular arc) |
+| `volume.style` | Must be `arc` |
+| `volume.color` | Fill arc color r,g,b |
+| `volume.bg.color` | Background arc color r,g,b |
 | `volume.arc.width` | Arc stroke width in pixels |
-| `volume.arc.angle.start` | Start angle at volume 0% |
-| `volume.arc.angle.end` | End angle at volume 100% |
+| `volume.arc.angle.start` | Start angle at volume 0% (degrees) |
+| `volume.arc.angle.end` | End angle at volume 100% (degrees) |
+
+**Arc Geometry**
+
+- Center is automatically calculated as dim/2 from pos
+- Radius = (min(dim.width, dim.height) - arc.width) / 2
+- Arc fills from angle.start toward angle.end as volume increases
+- Uses same angle convention as knob (0 = right, positive = counterclockwise)
+
+**Common Presets**
+
+| Sweep | angle.start | angle.end | Description |
+|-------|-------------|-----------|-------------|
+| 270 deg | 225 | -45 | Standard knob style (7 to 5 o'clock) |
+| 180 deg | 180 | 0 | Half circle (left to right) |
+| 180 deg | -90 | 90 | Bottom half (6 to 12 o'clock) |
+
+![Volume Arc Style Reference](images/volume-arc.png)
 
 ### Progress Bar
 
