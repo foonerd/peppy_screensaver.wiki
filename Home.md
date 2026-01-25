@@ -15,6 +15,7 @@ PeppyMeter Screensaver displays real-time audio visualizations including VU mete
 - [[Skin-Creation-Guide]] - Creating custom skins
 - [[Community-Templates]] - Download and contribute templates
 - [[Troubleshooting]] - Common issues and solutions
+- [[Debug-and-Logging]] - Debug levels and trace switches
 
 ## Requirements
 

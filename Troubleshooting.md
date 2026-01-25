@@ -7,10 +7,10 @@ Common issues and solutions for PeppyMeter Screensaver.
 Enable debug logging to diagnose issues:
 
 1. Settings > Plugins > PeppyMeter Screensaver > Settings
-2. Performance Settings > Debug Logging
-3. Select "Basic" or "Verbose"
-4. Apply settings
-5. Reproduce the issue
+2. Debug Settings > Debug Level
+3. Select level: Basic, Verbose, or Trace
+4. If Trace selected, enable specific component switches
+5. Apply settings and reproduce the issue
 6. Check `/tmp/peppy_debug.log`
 
 ### Log Levels
@@ -20,6 +20,9 @@ Enable debug logging to diagnose issues:
 | Off | No logging (production use) |
 | Basic | Essential events and errors |
 | Verbose | Detailed diagnostic information |
+| Trace | Component-specific per-frame logging |
+
+For comprehensive debug documentation including all 20 trace switches, scenario guides, and overlap zone diagrams, see **[[Debug-and-Logging]]**.
 
 **Important:** Disable after troubleshooting - log file uses RAM disk space.
 
