@@ -46,7 +46,7 @@ Prevents screen flicker during track changes by keeping the display running brie
 |---------|-------|---------|-------------|
 | Frame Rate | 10-60 | 30 | Display refresh rate (FPS) |
 | Update Interval | 1-10 | 2 | Spectrum/needle updates per N frames |
-| Debug Logging | Off/Basic/Verbose | Off | Enable logging to /tmp/peppy_debug.log |
+| Debug Logging | Off/Basic/Verbose/Trace | Off | Enable logging to /tmp/peppy_debug.log |
 
 ### Frame Rate Guidelines
 

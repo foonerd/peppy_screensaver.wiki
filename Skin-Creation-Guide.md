@@ -109,6 +109,48 @@ Bottom to top:
 
 Design your images knowing this layer order.
 
+## Skin Type Detection
+
+The plugin automatically detects your skin type based on the elements you configure. This determines which rendering handler processes your skin.
+
+### Detection Rules
+
+| Skin Type | Detection Criteria | Handler |
+|-----------|-------------------|---------|
+| **Cassette** | Has `reel.left.center` OR `reel.right.center`, WITHOUT tonearm or vinyl | CassetteHandler |
+| **Turntable** | Has `vinyl.center` OR `tonearm.*` OR `albumart.rotation = True` | TurntableHandler |
+| **Basic** | Everything else (meters only, static album art) | BasicHandler |
+
+### What This Means for Template Authors
+
+Your element choices affect performance and behavior:
+
+**Basic skins** (lowest CPU):
+- No backing buffer management needed
+- Simplest render path
+- Best for: simple VU meters with static album art
+
+**Turntable skins** (medium CPU):
+- Pre-computed rotation frames
+- FPS-gated vinyl/album art updates
+- Tonearm state machine (REST/DROP/TRACKING/LIFT)
+- Best for: vinyl turntable aesthetics
+
+**Cassette skins** (medium-high CPU):
+- Dual reel rotation with independent speeds
+- Force-redraw logic for text in reel overlap zones
+- Best for: tape deck aesthetics
+
+### Avoiding Unintended Handler Selection
+
+If you only want static album art but accidentally set `albumart.rotation = True`, your skin becomes a turntable skin with higher CPU usage.
+
+To keep a skin as Basic type:
+- Do NOT set `albumart.rotation = True`
+- Do NOT configure `vinyl.*` parameters
+- Do NOT configure `tonearm.*` parameters
+- Do NOT configure `reel.*.center` parameters
+
 ## Creating a Basic VU Meter Skin
 
 ### Step 1: Design Background
