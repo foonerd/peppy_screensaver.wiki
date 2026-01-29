@@ -319,13 +319,41 @@ volume.slider.orientation = vertical
 volume.slider.travel = 20,310
 ```
 
-### Progress Bar
+### Progress Indicator
+
+Multiple styles available (same as volume):
 
 ```ini
+# Horizontal bar (default)
 progress.pos = 50,700
 progress.dim = 400,4
 progress.color = 0,200,255
 progress.bg.color = 40,40,40
+
+# Vertical bar
+progress.pos = 40,200
+progress.dim = 8,400
+progress.slider.orientation = vertical
+progress.color = 0,200,255
+progress.bg.color = 40,40,40
+
+# Arc gauge
+progress.pos = 600,50
+progress.dim = 80,80
+progress.style = arc
+progress.arc.width = 6
+progress.arc.angle.start = 180
+progress.arc.angle.end = 0
+progress.color = 0,255,100
+progress.bg.color = 40,40,40
+
+# Image-based slider
+progress.pos = 100,680
+progress.dim = 500,20
+progress.style = slider
+progress.slider.tip = progress_tip.png
+progress.slider.orientation = horizontal
+progress.slider.travel = 0,470
 ```
 
 See [[meters.txt-Reference]] for complete indicator parameter documentation.

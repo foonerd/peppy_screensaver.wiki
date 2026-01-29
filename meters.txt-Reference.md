@@ -621,7 +621,13 @@ volume.arc.angle.end = -45
 
 ![Volume Arc Style Reference](images/volume-arc.png)
 
-### Progress Bar
+### Progress Indicator
+
+Progress indicator displays track progress (0-100%). Starting with v3.2.4, progress supports all the same styles as volume: slider, arc, knob, and numeric.
+
+#### Slider Style (default)
+
+Horizontal bar that fills from left to right.
 
 ```ini
 progress.pos = 50,700
@@ -636,10 +642,152 @@ progress.border.color = 100,100,100
 |-----------|-------------|
 | `progress.pos` | Position x,y |
 | `progress.dim` | Width,height |
+| `progress.style` | Display style: `slider` (default), `arc`, `knob`, `numeric` |
 | `progress.color` | Fill color r,g,b |
 | `progress.bg.color` | Background color r,g,b |
 | `progress.border` | Border width (0 = no border) |
 | `progress.border.color` | Border color r,g,b |
+
+#### Vertical Slider
+
+Set orientation to `vertical` for bottom-to-top fill.
+
+```ini
+progress.pos = 50,200
+progress.dim = 10,400
+progress.slider.orientation = vertical
+progress.color = 0,200,255
+progress.bg.color = 40,40,40
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.slider.orientation` | `horizontal` (default) or `vertical` |
+
+**Orientation behavior:**
+- `horizontal`: Fills left to right (0% = left, 100% = right)
+- `vertical`: Fills bottom to top (0% = bottom, 100% = top)
+
+If not specified, orientation can be auto-detected from `progress.dim`:
+- `height > width` = vertical
+- `width > height` = horizontal
+
+#### Image-Based Slider
+
+Use PNG images for track and moving tip/handle.
+
+```ini
+progress.pos = 100,680
+progress.dim = 500,20
+progress.style = slider
+progress.slider.track = progress_track.png
+progress.slider.tip = progress_tip.png
+progress.slider.orientation = horizontal
+progress.slider.travel = 0,470
+progress.slider.tip.offset = 0,0
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.slider.track` | Track/groove image (optional, may be in background) |
+| `progress.slider.tip` | Tip/handle image (required for image-based) |
+| `progress.slider.travel` | Pixel range start,end for tip movement |
+| `progress.slider.tip.offset` | Tip anchor offset x,y |
+
+Travel calculation is identical to volume slider - see [Volume Slider Travel](#image-based-slider-fader) for detailed explanation and diagrams.
+
+**Travel logic for progress:**
+- Horizontal: 0% at travel[0] (left), 100% at travel[1] (right)
+- Vertical: 0% at travel[1] (bottom), 100% at travel[0] (top)
+
+#### Arc Style
+
+Curved gauge indicator - no images required.
+
+```ini
+progress.pos = 100,100
+progress.dim = 100,100
+progress.style = arc
+progress.color = 0,255,100
+progress.bg.color = 50,50,50
+progress.arc.width = 8
+progress.arc.angle.start = 180
+progress.arc.angle.end = 0
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.style` | Must be `arc` |
+| `progress.arc.width` | Arc stroke width in pixels |
+| `progress.arc.angle.start` | Start angle at 0% progress (degrees) |
+| `progress.arc.angle.end` | End angle at 100% progress (degrees) |
+
+Uses same angle convention as volume arc - see [Volume Arc Style](#arc-style) for angle reference diagram.
+
+**Common arc presets for progress:**
+
+| Use Case | angle.start | angle.end | Description |
+|----------|-------------|-----------|-------------|
+| Top half | 180 | 0 | Left to right (9 to 3 o'clock) |
+| Bottom half | 0 | 180 | Right to left semicircle |
+| Full 270 | 225 | -45 | Standard gauge sweep |
+
+#### Knob Style
+
+Rotary indicator using PNG image.
+
+```ini
+progress.pos = 100,100
+progress.dim = 80,80
+progress.style = knob
+progress.knob.image = progress_knob.png
+progress.knob.angle.start = 225
+progress.knob.angle.end = -45
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.style` | Must be `knob` |
+| `progress.knob.image` | Knob image filename |
+| `progress.knob.angle.start` | Start angle at 0% (degrees) |
+| `progress.knob.angle.end` | End angle at 100% (degrees) |
+
+Uses same angle convention as volume knob - see [Volume Knob Style](#knob-style) for angle reference diagram.
+
+**Knob image requirements:**
+- Image should have indicator mark pointing RIGHT (0 degrees) in source file
+- Transparent PNG recommended
+- Center of rotation is center of image
+
+#### Numeric Style
+
+Text percentage display.
+
+```ini
+progress.pos = 100,100
+progress.dim = 60,30
+progress.style = numeric
+progress.color = 255,255,255
+progress.font.size = 24
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.style` | Must be `numeric` |
+| `progress.font.size` | Font size in pixels |
+| `progress.color` | Text color r,g,b |
+
+Displays progress as "42%" text.
+
+#### Progress Style Summary
+
+| Style | Images Required | Parameters |
+|-------|-----------------|------------|
+| `slider` | None (procedural) | orientation, color, bg.color |
+| `slider` | tip (+ optional track) | travel, tip.offset, orientation |
+| `arc` | None | arc.width, arc.angle.start/end |
+| `knob` | knob.image | knob.angle.start/end |
+| `numeric` | None | font.size, color |
 
 ### LED Glow Effect
 
@@ -703,11 +851,28 @@ volume.style = numeric
 volume.color = 255,255,255
 volume.font.size = 28
 
-# Progress bar
+# Progress bar (horizontal)
 progress.pos = 900,700
 progress.dim = 350,4
 progress.color = 0,180,220
 progress.bg.color = 50,50,50
+
+# Alternative: Vertical progress bar
+# progress.pos = 40,200
+# progress.dim = 8,400
+# progress.slider.orientation = vertical
+# progress.color = 0,200,255
+# progress.bg.color = 40,40,40
+
+# Alternative: Arc progress indicator
+# progress.pos = 600,50
+# progress.dim = 80,80
+# progress.style = arc
+# progress.arc.width = 6
+# progress.arc.angle.start = 180
+# progress.arc.angle.end = 0
+# progress.color = 0,255,100
+# progress.bg.color = 40,40,40
 ```
 
 ## Deprecated Parameters
