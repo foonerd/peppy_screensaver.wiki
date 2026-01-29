@@ -119,24 +119,28 @@ sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 
 ### High CPU Usage
 
-**Symptoms:** System sluggish, CPU > 80%
+**Symptoms:** System sluggish, CPU higher than expected
 
 **Solutions:**
 
-1. Reduce frame rate to 20 FPS
+1. Reduce frame rate to 20 FPS (or 15 FPS for spectrum)
 2. Increase update interval to 3-4
-3. Use lower resolution skin (800x480)
-4. Disable spectrum if not needed
-5. Disable album art rotation
+3. Increase meter timing delay to 15-20ms
+4. Use lower resolution skin (800x480)
+5. Disable spectrum if not needed
+6. Disable album art rotation
+7. Use basic templates instead of turntable/cassette
 
-**Expected CPU by device:**
+**Expected CPU by device and template type:**
 
-| Device | Normal CPU |
-|--------|------------|
-| Pi 5 | 15-25% |
-| Pi 4 | 20-35% |
-| Pi 3B | 30-45% |
-| x64 | 1-3% |
+| Device | VU Meters (30fps) | Spectrum (30fps) | Spectrum (15fps) |
+|--------|-------------------|------------------|------------------|
+| Pi 5 | 15-25% | 75-80% | 45-50% |
+| Pi 4 | 20-35% | 80-90% | 50-60% |
+| Pi 3B | 35-50% | Not recommended | 60-70% |
+| x64 | 1-3% | 5-10% | 3-5% |
+
+**Note:** Spectrum templates render ~57 animated bars per frame vs 2 meter needles, so CPU usage is significantly higher. Use 15-20 fps for spectrum templates.
 
 ### Thermal Throttling
 
@@ -216,6 +220,23 @@ playinfo.scrolling.speed = 40
 - Adjust Position X/Y manually
 - Check display resolution matches skin
 
+## x64 Spotify Configuration
+
+On x64 systems, Spotify playback with PeppyMeter requires a reduced audio buffer time. Without this change, playback may fail on pause/resume.
+
+**Symptoms:**
+- Spotify plays initially but fails after pause/resume
+- Log shows: `ALSA error at snd_pcm_hw_params_set_buffer_time_near: Invalid argument`
+
+**Solution:**
+
+1. Go to Plugins > Installed Plugins
+2. Click Settings on the Spotify plugin
+3. Change **Audio Buffer Time** from 500000 to **100000**
+4. Click Save
+
+This issue does not affect Raspberry Pi systems.
+
 ## Manual Testing
 
 Test peppymeter directly:
@@ -246,8 +267,9 @@ When reporting issues, include:
 1. Volumio version
 2. Device (Pi model or x64)
 3. Skin name and resolution
-4. Debug log output
-5. Steps to reproduce
-6. Expected vs actual behavior
+4. Template type (basic, turntable, cassette, spectrum)
+5. Debug log output
+6. Steps to reproduce
+7. Expected vs actual behavior
 
 Submit issues at: https://github.com/foonerd/peppy_screensaver/issues

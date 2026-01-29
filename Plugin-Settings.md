@@ -19,26 +19,16 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | Smooth Buffer | Audio smoothing buffer size |
 | Needle Cache | Cache rotated needle images (reduces CPU, uses more RAM) |
 
-## Playback Behavior
+## VU-Meter Settings
 
-Controls display persistence during pause and track changes.
+Template/meter selection and randomization options.
 
-| Setting | Options | Default | Description |
-|---------|---------|---------|-------------|
-| Keep display active | Disabled/15s/30s/1min/2min/5min | 30s | Delay before display turns off after pause/stop |
-| Time display during persist | Freeze/Countdown | Freeze | What to show in time area when paused |
-
-### Keep Display Active
-
-Prevents screen flicker during track changes by keeping the display running briefly after playback stops. Volumio sends a stop-play sequence on next/prev, which would otherwise cause visible restart.
-
-- **Disabled**: Display stops immediately on pause/stop
-- **15s-5min**: Display remains active for selected duration
-
-### Time Display Modes
-
-- **Freeze**: Shows track time at moment of pause (default)
-- **Countdown**: Shows time until display turns off (orange color)
+| Setting | Description |
+|---------|-------------|
+| Meter Selection | Select specific meter or use random/list mode |
+| Random Selection | Comma-separated list of meters for list mode |
+| Random Mode | Trigger: on title change or at interval |
+| Random Interval | Seconds between random meter changes (15-1000) |
 
 ## Performance Settings
 
@@ -46,13 +36,13 @@ Prevents screen flicker during track changes by keeping the display running brie
 |---------|-------|---------|-------------|
 | Frame Rate | 10-60 | 30 | Display refresh rate (FPS) |
 | Update Interval | 1-10 | 2 | Spectrum/needle updates per N frames |
-| Debug Logging | Off/Basic/Verbose/Trace | Off | Enable logging to /tmp/peppy_debug.log |
+| Meter Timing Delay | 0-20 | 10 | Render loop delay in milliseconds |
 
 ### Frame Rate Guidelines
 
-- **30 FPS**: Smooth animation, moderate CPU (recommended)
+- **30 FPS**: Smooth animation, moderate CPU (recommended for VU meters)
 - **20 FPS**: Reduced CPU, slight animation stutter
-- **15 FPS**: Low CPU, noticeable stutter
+- **15 FPS**: Low CPU, noticeable stutter (recommended for spectrum)
 
 ### Update Interval
 
@@ -60,6 +50,50 @@ Higher values reduce CPU but make needle/spectrum response less smooth:
 - **1**: Update every frame (smoothest, highest CPU)
 - **2**: Update every 2nd frame (balanced)
 - **4**: Update every 4th frame (lowest CPU)
+
+### Meter Timing Delay
+
+Controls the pause between render frames. Balances CPU usage and meter responsiveness:
+
+- **10ms (default)**: Good balance of CPU and responsive meters
+- **15-20ms**: Lower CPU usage, meters may feel slightly sluggish
+- **0-5ms**: Higher CPU usage, more responsive meters
+
+**Warning:** Values below 10ms can significantly increase CPU usage.
+
+### Spectrum Template Performance
+
+Spectrum analyzer templates have higher CPU usage than VU meter templates. CPU scales directly with frame rate:
+
+| Frame Rate | Approximate CPU (Pi 5) |
+|------------|------------------------|
+| 30 fps | ~75-80% |
+| 20 fps | ~60-65% |
+| 15 fps | ~45-50% |
+
+**Recommendation:** Use 15-20 fps for spectrum templates.
+
+## Rotation Settings
+
+Controls album art, vinyl, and cassette reel rotation.
+
+| Setting | Range | Default | Description |
+|---------|-------|---------|-------------|
+| Rotation Quality | Low/Medium/High/Custom | Medium | Rotation smoothness vs CPU usage |
+| Rotation FPS | 4-30 | 8 | Custom rotation update rate |
+| Vinyl Rotation Speed | 0.1-5.0 | 1.0 | Album art/vinyl rotation multiplier |
+| Left Spool Speed | 0.1-5.0 | 1.0 | Left cassette reel multiplier |
+| Right Spool Speed | 0.1-5.0 | 1.0 | Right cassette reel multiplier |
+| Reel Rotation Direction | CCW/CW | CCW | Cassette reel rotation direction |
+
+### Rotation Quality Presets
+
+| Quality | FPS | Step | CPU Impact |
+|---------|-----|------|------------|
+| Low | 6 | 6 | Lowest |
+| Medium | 8 | 6 | Balanced |
+| High | 15 | 3 | Higher |
+| Custom | User | 3 | Variable |
 
 ## Scrolling Settings
 
@@ -85,45 +119,77 @@ Higher values reduce CPU but make needle/spectrum response less smooth:
 | Transition Color | Black/White | Black | Fade overlay color |
 | Transition Opacity | 0-100 | 100 | Fade overlay opacity percentage |
 
-## Rotation Settings
+## Playback Behavior
 
-Controls album art, vinyl, and cassette reel rotation.
+Controls display persistence during pause and track changes.
 
-| Setting | Range | Default | Description |
-|---------|-------|---------|-------------|
-| Rotation Quality | Low/Medium/High/Custom | Medium | Rotation smoothness vs CPU usage |
-| Rotation FPS | 4-30 | 8 | Custom rotation update rate |
-| Vinyl Rotation Speed | 0.1-5.0 | 1.0 | Album art/vinyl rotation multiplier |
-| Left Spool Speed | 0.1-5.0 | 1.0 | Left cassette reel multiplier |
-| Right Spool Speed | 0.1-5.0 | 1.0 | Right cassette reel multiplier |
-| Reel Rotation Direction | CCW/CW | CCW | Cassette reel rotation direction |
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| Keep display active | Disabled/5s/15s/30s/1min/2min/5min | 30s | Delay before display turns off after pause/stop |
+| Time display during persist | Freeze/Countdown | Freeze | What to show in time area when paused |
 
-### Rotation Quality Presets
+### Keep Display Active
 
-| Quality | FPS | Step | CPU Impact |
-|---------|-----|------|------------|
-| Low | 6 | 6 | Lowest |
-| Medium | 8 | 6 | Balanced |
-| High | 15 | 3 | Higher |
-| Custom | User | 3 | Variable |
+Prevents screen flicker during track changes by keeping the display running briefly after playback stops. Volumio sends a stop-play sequence on next/prev, which would otherwise cause visible restart.
+
+- **Disabled**: Display stops immediately on pause/stop
+- **5s-5min**: Display remains active for selected duration
+
+### Time Display Modes
+
+- **Freeze**: Shows track time at moment of pause (default)
+- **Countdown**: Shows time until display turns off (orange color)
+
+## Debug Settings
+
+| Setting | Options | Default | Description |
+|---------|---------|---------|-------------|
+| Debug Level | Off/Basic/Verbose/Trace | Off | Logging verbosity |
+
+### Debug Levels
+
+- **Off**: No logging (recommended for normal use)
+- **Basic**: Startup, errors, key state changes
+- **Verbose**: Configuration details (includes Basic)
+- **Trace**: Component-specific logging (includes Verbose)
+
+When **Trace** is selected, 20 additional switches appear to enable logging for specific components. See [[Debug-and-Logging]] for details.
+
+Log output: `/tmp/peppy_debug.log`
+
+## Profiling Settings
+
+Optional performance profiling for development and troubleshooting.
+
+| Setting | Description |
+|---------|-------------|
+| Enable Timing Profiling | Record function execution times |
+| Enable Count Profiling | Record function call counts |
+
+Profiler output: `/tmp/peppy_profile.txt`
+
+**Note:** Profiling adds overhead. Disable after troubleshooting.
 
 ## Recommended Settings by Device
 
 ### Pi 5
 
-- Frame Rate: 30
+- Frame Rate: 30 (VU meters) / 15-20 (spectrum)
 - Update Interval: 2
 - Rotation Quality: High
+- Meter Timing Delay: 10
 
 ### Pi 4
 
-- Frame Rate: 30
+- Frame Rate: 30 (VU meters) / 15-20 (spectrum)
 - Update Interval: 2
 - Rotation Quality: Medium
+- Meter Timing Delay: 10
 
 ### Pi 3B
 
 - Frame Rate: 20
 - Update Interval: 3
 - Rotation Quality: Low
+- Meter Timing Delay: 15
 - Use 800x480 skins only
