@@ -84,6 +84,7 @@ Controls album art, vinyl, and cassette reel rotation.
 | Vinyl Rotation Speed | 0.1-5.0 | 1.0 | Album art/vinyl rotation multiplier |
 | Left Spool Speed | 0.1-5.0 | 1.0 | Left cassette reel multiplier |
 | Right Spool Speed | 0.1-5.0 | 1.0 | Right cassette reel multiplier |
+| Adaptive Spool Speeds | On/Off | Off | Dynamic spool speed based on playback progress |
 | Reel Rotation Direction | CCW/CW | CCW | Cassette reel rotation direction |
 
 ### Rotation Quality Presets
@@ -127,6 +128,7 @@ Controls display persistence during pause and track changes.
 |---------|---------|---------|-------------|
 | Keep display active | Disabled/5s/15s/30s/1min/2min/5min | 30s | Delay before display turns off after pause/stop |
 | Time display during persist | Freeze/Countdown | Freeze | What to show in time area when paused |
+| Queue progress mode | Single Track/Full Queue | Single Track | How cassette/turntable animations track progress |
 
 ### Keep Display Active
 
@@ -139,6 +141,15 @@ Prevents screen flicker during track changes by keeping the display running brie
 
 - **Freeze**: Shows track time at moment of pause (default)
 - **Countdown**: Shows time until display turns off (orange color)
+
+### Queue Progress Mode
+
+Controls how cassette reels and turntable tonearm track playback progress:
+
+- **Single Track**: Animations based on current track duration (default)
+- **Full Queue**: Animations span the entire playlist - reels/tonearm move across all queued tracks
+
+Falls back to single track for webstreams or when queue is empty.
 
 ## Debug Settings
 

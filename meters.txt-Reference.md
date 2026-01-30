@@ -150,6 +150,19 @@ reel.direction = ccw
 | `reel.right.center` | Right reel rotation center x,y |
 | `reel.rotation.speed` | Rotation speed in RPM |
 | `reel.direction` | Rotation direction: `cw` or `ccw` |
+| `spool.adaptive` | Adaptive spool speeds: `true` or `false` (overrides global) |
+
+### Adaptive Spool Speeds
+
+When enabled, spool speeds adjust dynamically based on playback progress to simulate real cassette physics. Tape speed over the head is constant, so angular velocity is inversely proportional to spool radius (larger spool = slower spin).
+
+**CCW mode** (tape path at bottom - standard):
+- Start (0%): Left spool full (slow), right spool empty (fast)
+- End (100%): Left spool empty (fast), right spool full (slow)
+
+**CW mode** (tape path at top): Roles reversed - left is take-up, right is supply.
+
+Uses queue progress when Queue Mode is set to Full Queue, otherwise uses single track progress.
 
 ## Tonearm Parameters
 
