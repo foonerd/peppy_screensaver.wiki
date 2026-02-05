@@ -67,6 +67,16 @@ If permission errors occur:
 sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 ```
 
+## Remote Display Client
+
+To display the visualization on another device (Ubuntu, Raspberry Pi OS, etc.), enable **Remote Display Server** in plugin settings, then install the standalone client on the remote machine:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/foonerd/peppy_screensaver/main/remote_client/install.sh | bash
+```
+
+Then run `~/peppy_remote/peppy_remote` to auto-discover and connect. For configuration wizard: `~/peppy_remote/peppy_remote --config`. See [[Remote-Display]] for full documentation.
+
 ## Architecture Detection
 
 The plugin automatically detects system architecture and loads appropriate binaries:

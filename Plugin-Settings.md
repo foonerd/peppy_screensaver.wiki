@@ -4,39 +4,45 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 
 ## Global Settings
 
-| Setting | Description |
-|---------|-------------|
-| ALSA Device | Audio input source for visualization |
-| DSP | Enable DSP processing |
-| Use Spotify | Include Spotify playback |
-| Use USB DAC | Include USB DAC playback |
-| Use Airplay | Include Airplay playback |
-| Timeout | Idle timeout (seconds) before screensaver activates |
-| Meter | Select active meter skin |
-| Meter Position | Window position: centered or manual coordinates |
-| Position X/Y | Manual position coordinates (when not centered) |
-| Start/Stop Animation | Enable fade animation on start/stop |
-| Smooth Buffer | Audio smoothing buffer size |
-| Needle Cache | Cache rotated needle images (reduces CPU, uses more RAM) |
+
+| Setting              | Description                                              |
+| -------------------- | -------------------------------------------------------- |
+| ALSA Device          | Audio input source for visualization                     |
+| DSP                  | Enable DSP processing                                    |
+| Use Spotify          | Include Spotify playback                                 |
+| Use USB DAC          | Include USB DAC playback                                 |
+| Use Airplay          | Include Airplay playback                                 |
+| Timeout              | Idle timeout (seconds) before screensaver activates      |
+| Meter                | Select active meter skin                                 |
+| Meter Position       | Window position: centered or manual coordinates          |
+| Position X/Y         | Manual position coordinates (when not centered)          |
+| Start/Stop Animation | Enable fade animation on start/stop                      |
+| Smooth Buffer        | Audio smoothing buffer size                              |
+| Needle Cache         | Cache rotated needle images (reduces CPU, uses more RAM) |
+
 
 ## VU-Meter Settings
 
 Template/meter selection and randomization options.
 
-| Setting | Description |
-|---------|-------------|
-| Meter Selection | Select specific meter or use random/list mode |
-| Random Selection | Comma-separated list of meters for list mode |
-| Random Mode | Trigger: on title change or at interval |
-| Random Interval | Seconds between random meter changes (15-1000) |
+
+| Setting          | Description                                    |
+| ---------------- | ---------------------------------------------- |
+| Meter Selection  | Select specific meter or use random/list mode  |
+| Random Selection | Comma-separated list of meters for list mode   |
+| Random Mode      | Trigger: on title change or at interval        |
+| Random Interval  | Seconds between random meter changes (15-1000) |
+
 
 ## Performance Settings
 
-| Setting | Range | Default | Description |
-|---------|-------|---------|-------------|
-| Frame Rate | 10-60 | 30 | Display refresh rate (FPS) |
-| Update Interval | 1-10 | 2 | Spectrum/needle updates per N frames |
-| Meter Timing Delay | 0-20 | 10 | Render loop delay in milliseconds |
+
+| Setting            | Range | Default | Description                          |
+| ------------------ | ----- | ------- | ------------------------------------ |
+| Frame Rate         | 10-60 | 30      | Display refresh rate (FPS)           |
+| Update Interval    | 1-10  | 2       | Spectrum/needle updates per N frames |
+| Meter Timing Delay | 0-20  | 10      | Render loop delay in milliseconds    |
+
 
 ### Frame Rate Guidelines
 
@@ -47,6 +53,7 @@ Template/meter selection and randomization options.
 ### Update Interval
 
 Higher values reduce CPU but make needle/spectrum response less smooth:
+
 - **1**: Update every frame (smoothest, highest CPU)
 - **2**: Update every 2nd frame (balanced)
 - **4**: Update every 4th frame (lowest CPU)
@@ -65,11 +72,13 @@ Controls the pause between render frames. Balances CPU usage and meter responsiv
 
 Spectrum analyzer templates have higher CPU usage than VU meter templates. CPU scales directly with frame rate:
 
+
 | Frame Rate | Approximate CPU (Pi 5) |
-|------------|------------------------|
-| 30 fps | ~75-80% |
-| 20 fps | ~60-65% |
-| 15 fps | ~45-50% |
+| ---------- | ---------------------- |
+| 30 fps     | ~75-80%                |
+| 20 fps     | ~60-65%                |
+| 15 fps     | ~45-50%                |
+
 
 **Recommendation:** Use 15-20 fps for spectrum templates.
 
@@ -77,33 +86,39 @@ Spectrum analyzer templates have higher CPU usage than VU meter templates. CPU s
 
 Controls album art, vinyl, and cassette reel rotation.
 
-| Setting | Range | Default | Description |
-|---------|-------|---------|-------------|
-| Rotation Quality | Low/Medium/High/Custom | Medium | Rotation smoothness vs CPU usage |
-| Rotation FPS | 4-30 | 8 | Custom rotation update rate |
-| Vinyl Rotation Speed | 0.1-5.0 | 1.0 | Album art/vinyl rotation multiplier |
-| Left Spool Speed | 0.1-5.0 | 1.0 | Left cassette reel multiplier |
-| Right Spool Speed | 0.1-5.0 | 1.0 | Right cassette reel multiplier |
-| Adaptive Spool Speeds | On/Off | Off | Dynamic spool speed based on playback progress |
-| Reel Rotation Direction | CCW/CW | CCW | Cassette reel rotation direction |
+
+| Setting                 | Range                  | Default | Description                                    |
+| ----------------------- | ---------------------- | ------- | ---------------------------------------------- |
+| Rotation Quality        | Low/Medium/High/Custom | Medium  | Rotation smoothness vs CPU usage               |
+| Rotation FPS            | 4-30                   | 8       | Custom rotation update rate                    |
+| Vinyl Rotation Speed    | 0.1-5.0                | 1.0     | Album art/vinyl rotation multiplier            |
+| Left Spool Speed        | 0.1-5.0                | 1.0     | Left cassette reel multiplier                  |
+| Right Spool Speed       | 0.1-5.0                | 1.0     | Right cassette reel multiplier                 |
+| Adaptive Spool Speeds   | On/Off                 | Off     | Dynamic spool speed based on playback progress |
+| Reel Rotation Direction | CCW/CW                 | CCW     | Cassette reel rotation direction               |
+
 
 ### Rotation Quality Presets
 
-| Quality | FPS | Step | CPU Impact |
-|---------|-----|------|------------|
-| Low | 6 | 6 | Lowest |
-| Medium | 8 | 6 | Balanced |
-| High | 15 | 3 | Higher |
-| Custom | User | 3 | Variable |
+
+| Quality | FPS  | Step | CPU Impact |
+| ------- | ---- | ---- | ---------- |
+| Low     | 6    | 6    | Lowest     |
+| Medium  | 8    | 6    | Balanced   |
+| High    | 15   | 3    | Higher     |
+| Custom  | User | 3    | Variable   |
+
 
 ## Scrolling Settings
 
-| Setting | Description |
-|---------|-------------|
-| Scrolling Mode | Use skin value / System default (40) / Custom |
+
+| Setting                | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| Scrolling Mode         | Use skin value / System default (40) / Custom   |
 | Artist Scrolling Speed | Custom speed for artist text (5-200 pixels/sec) |
-| Title Scrolling Speed | Custom speed for title text (5-200 pixels/sec) |
-| Album Scrolling Speed | Custom speed for album text (5-200 pixels/sec) |
+| Title Scrolling Speed  | Custom speed for title text (5-200 pixels/sec)  |
+| Album Scrolling Speed  | Custom speed for album text (5-200 pixels/sec)  |
+
 
 ### Scrolling Modes
 
@@ -113,22 +128,26 @@ Controls album art, vinyl, and cassette reel rotation.
 
 ## Animation Settings
 
-| Setting | Range | Default | Description |
-|---------|-------|---------|-------------|
-| Transition Effect | None/Fade | Fade | Visual transition type |
-| Transition Duration | 0.1-5.0 | 0.5 | Fade duration in seconds |
-| Transition Color | Black/White | Black | Fade overlay color |
-| Transition Opacity | 0-100 | 100 | Fade overlay opacity percentage |
+
+| Setting             | Range       | Default | Description                     |
+| ------------------- | ----------- | ------- | ------------------------------- |
+| Transition Effect   | None/Fade   | Fade    | Visual transition type          |
+| Transition Duration | 0.1-5.0     | 0.5     | Fade duration in seconds        |
+| Transition Color    | Black/White | Black   | Fade overlay color              |
+| Transition Opacity  | 0-100       | 100     | Fade overlay opacity percentage |
+
 
 ## Playback Behavior
 
 Controls display persistence during pause and track changes.
 
-| Setting | Options | Default | Description |
-|---------|---------|---------|-------------|
-| Keep display active | Disabled/5s/15s/30s/1min/2min/5min | 30s | Delay before display turns off after pause/stop |
-| Time display during persist | Freeze/Countdown | Freeze | What to show in time area when paused |
-| Queue progress mode | Single Track/Full Queue | Single Track | How cassette/turntable animations track progress |
+
+| Setting                     | Options                            | Default      | Description                                      |
+| --------------------------- | ---------------------------------- | ------------ | ------------------------------------------------ |
+| Keep display active         | Disabled/5s/15s/30s/1min/2min/5min | 30s          | Delay before display turns off after pause/stop  |
+| Time display during persist | Freeze/Countdown                   | Freeze       | What to show in time area when paused            |
+| Queue progress mode         | Single Track/Full Queue            | Single Track | How cassette/turntable animations track progress |
+
 
 ### Keep Display Active
 
@@ -151,11 +170,33 @@ Controls how cassette reels and turntable tonearm track playback progress:
 
 Falls back to single track for webstreams or when queue is empty.
 
+## Remote Display Settings
+
+Stream visualization data to remote displays on your network (e.g. another Pi or Ubuntu PC). See [[Remote-Display]] for client installation and usage.
+
+
+| Setting              | Options                      | Default        | Description                                    |
+| -------------------- | ---------------------------- | -------------- | ---------------------------------------------- |
+| Enable Remote Server | On/Off                       | Off            | Enable network streaming of visualization data |
+| Server Mode          | Server Only / Server + Local | Server + Local | Display mode when server is enabled            |
+| Level Port           | 1024-65535                   | 5580           | UDP port for audio level data                  |
+| Discovery Port       | 1024-65535                   | 5579           | UDP port for server discovery broadcasts       |
+
+
+**Server modes:**
+
+- **Server Only**: Headless mode — streams data but shows no local display (for dedicated servers).
+- **Server + Local**: Streams data and shows visualization locally (default).
+
+Clients discover the server via UDP broadcast (Discovery Port) and receive level data on Level Port. Configuration and templates are fetched from the plugin API and SMB.
+
 ## Debug Settings
 
-| Setting | Options | Default | Description |
-|---------|---------|---------|-------------|
-| Debug Level | Off/Basic/Verbose/Trace | Off | Logging verbosity |
+
+| Setting     | Options                 | Default | Description       |
+| ----------- | ----------------------- | ------- | ----------------- |
+| Debug Level | Off/Basic/Verbose/Trace | Off     | Logging verbosity |
+
 
 ### Debug Levels
 
@@ -172,10 +213,12 @@ Log output: `/tmp/peppy_debug.log`
 
 Optional performance profiling for development and troubleshooting.
 
-| Setting | Description |
-|---------|-------------|
+
+| Setting                 | Description                     |
+| ----------------------- | ------------------------------- |
 | Enable Timing Profiling | Record function execution times |
-| Enable Count Profiling | Record function call counts |
+| Enable Count Profiling  | Record function call counts     |
+
 
 Profiler output: `/tmp/peppy_profile.txt`
 
@@ -204,3 +247,4 @@ Profiler output: `/tmp/peppy_profile.txt`
 - Rotation Quality: Low
 - Meter Timing Delay: 15
 - Use 800x480 skins only
+
