@@ -17,13 +17,13 @@ Stream PeppyMeter visualization to other devices on your network. The Volumio pl
 On the remote machine (Debian-based Linux with a display):
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/foonerd/peppy_screensaver/main/remote_client/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh | bash
 ```
 
 With server pre-configured:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/foonerd/peppy_screensaver/main/remote_client/install.sh | bash -s -- --server volumio
+curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh | bash -s -- --server volumio
 ```
 
 Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` depending on installer) with the client, Python environment, and desktop launchers.
@@ -78,4 +78,4 @@ Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` d
 - Run on a system with X11/Wayland (desktop). Set `DISPLAY=:0` if needed.
 - Use `--windowed` for a normal movable window.
 
-For more detail, configuration options, and client settings, see the [Remote Client README](https://github.com/foonerd/peppy_screensaver/blob/main/remote_client/README.md) in the repository.
+For more detail, configuration options, and client settings, see the [peppy_remote repository](https://github.com/foonerd/peppy_remote).
