@@ -182,6 +182,7 @@ Stream visualization data to remote displays on your network (e.g. another Pi or
 | Discovery Port       | 1024-65535                   | 5579           | UDP port for server discovery broadcasts       |
 | Meters Data Port     | 1024-65535                   | 5580           | UDP port for audio level data                  |
 | Spectrum Data Port   | 1024-65535                   | 5581           | UDP port for spectrum FFT data                 |
+| Config Sync Interval | 1-60                         | 1              | Seconds between config checks for remote sync  |
 
 
 **Server modes:**

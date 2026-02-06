@@ -10,7 +10,8 @@ Stream PeppyMeter visualization to other devices on your network. The Volumio pl
 4. Choose **Server Mode**:
    - **Server + Local**: Streams data and shows visualization on the Volumio display (default).
    - **Server Only**: Headless — streams data only, no local display.
-5. Save settings. The server broadcasts discovery packets (default UDP 5579) and streams level data (default UDP 5580).
+5. Optionally adjust **Config Sync Interval** (default 1 second) to control how quickly remote clients detect config changes.
+6. Save settings. The server broadcasts discovery packets (default UDP 5579) and streams level data (default UDP 5580).
 
 ## Client Installation
 
@@ -60,7 +61,7 @@ Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` d
 ## How It Works
 
 1. **Discovery**: Server broadcasts on UDP (default 5579). Client discovers server and gets ports, config version, and active meter.
-2. **Config**: Client fetches `config.txt` from Volumio plugin API (`getRemoteConfig`). Config version in discovery notifies clients when to re-fetch.
+2. **Config**: Client fetches `config.txt` from Volumio plugin API (`getRemoteConfig`). Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected.
 3. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
 4. **Meter Levels**: Server streams audio level data via UDP (default 5580).
 5. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.
