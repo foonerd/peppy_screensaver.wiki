@@ -29,7 +29,7 @@ Configure via **Plugin Settings > Debug Settings > Debug Level**
 
 ## Trace Switches
 
-When **Trace** level is selected, 20 component switches appear. Each controls detailed logging for a specific subsystem.
+When **Trace** level is selected, component switches appear. Each controls detailed logging for a specific subsystem. The number of switches varies based on enabled features (e.g., Remote Display adds 2 extra switches).
 
 ![Trace Switch Quick Reference](images/trace-scenarios.png)
 
@@ -68,6 +68,15 @@ When **Trace** level is selected, 20 component switches appear. Each controls de
 | Fade transitions | `[Fade]` | Timing, lock states |
 | Frame timing | `[Frame]` | Render loop, status changes |
 
+### Remote Display (2 switches)
+
+| Switch | Log Prefix | Details Logged |
+|--------|------------|----------------|
+| Remote server | `[REMOTE:*]` | Client connections, registrations, timeouts, unknown traffic |
+| Remote packets | `[REMOTE:*]` | Per-packet details, hex data (high volume) |
+
+**Note:** Remote switches only apply when Remote Display Server is enabled.
+
 ## Scenario Guide
 
 | Problem | Enable These Switches |
@@ -84,6 +93,9 @@ When **Trace** level is selected, 20 component switches appear. Each controls de
 | Slow startup | Initialization |
 | Track change issues | Metadata, Tonearm, Fade |
 | Spotify problems | Metadata, Seek |
+| Remote client not connecting | Remote server |
+| Unknown network traffic | Remote server |
+| Remote data inspection | Remote packets |
 
 ## Element Overlap Reference
 

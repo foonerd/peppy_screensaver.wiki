@@ -42,18 +42,30 @@ Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` d
 
 # Simple test display (VU bars only)
 ~/peppy_remote/peppy_remote --test
+
+# Debugging
+~/peppy_remote/peppy_remote --debug verbose
+~/peppy_remote/peppy_remote --debug trace --trace-spectrum
+
+# Spectrum tuning (bar decay speed)
+~/peppy_remote/peppy_remote --decay-rate 0.97
 ```
 
 **Display options:** `--windowed` (movable window, default), `--fullscreen`. Or use the `--config` wizard to set windowed/frameless/fullscreen and position.
 
+**Debug options:** `--debug off|basic|verbose|trace`, `--trace-spectrum`, `--trace-network`
+
+**Spectrum options:** `--decay-rate 0.85-0.98` (lower = faster bar drop), `--spectrum-templates /path`
+
 ## How It Works
 
-1. **Discovery**: Server broadcasts on UDP (default 5579). Client discovers server and gets level port, Volumio port, and config version.
+1. **Discovery**: Server broadcasts on UDP (default 5579). Client discovers server and gets ports, config version, and active meter.
 2. **Config**: Client fetches `config.txt` from Volumio plugin API (`getRemoteConfig`). Config version in discovery notifies clients when to re-fetch.
-3. **Templates**: Client mounts template skins from the server via SMB (Internal Storage).
-4. **Levels**: Server streams audio level data via UDP (default 5580).
-5. **Metadata**: Client connects to Volumio socket.io for track info and album art URLs.
-6. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, indicators).
+3. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
+4. **Meter Levels**: Server streams audio level data via UDP (default 5580).
+5. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.
+6. **Metadata**: Client connects to Volumio socket.io for track info and album art URLs.
+7. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
 
 ## Troubleshooting
 

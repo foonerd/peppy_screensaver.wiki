@@ -179,8 +179,9 @@ Stream visualization data to remote displays on your network (e.g. another Pi or
 | -------------------- | ---------------------------- | -------------- | ---------------------------------------------- |
 | Enable Remote Server | On/Off                       | Off            | Enable network streaming of visualization data |
 | Server Mode          | Server Only / Server + Local | Server + Local | Display mode when server is enabled            |
-| Level Port           | 1024-65535                   | 5580           | UDP port for audio level data                  |
 | Discovery Port       | 1024-65535                   | 5579           | UDP port for server discovery broadcasts       |
+| Meters Data Port     | 1024-65535                   | 5580           | UDP port for audio level data                  |
+| Spectrum Data Port   | 1024-65535                   | 5581           | UDP port for spectrum FFT data                 |
 
 
 **Server modes:**
@@ -188,7 +189,7 @@ Stream visualization data to remote displays on your network (e.g. another Pi or
 - **Server Only**: Headless mode — streams data but shows no local display (for dedicated servers).
 - **Server + Local**: Streams data and shows visualization locally (default).
 
-Clients discover the server via UDP broadcast (Discovery Port) and receive level data on Level Port. Configuration and templates are fetched from the plugin API and SMB.
+Clients discover the server via UDP broadcast (Discovery Port), receive meter level data on Meters Data Port, and spectrum FFT data on Spectrum Data Port. Configuration and templates are fetched from the plugin API and SMB.
 
 ## Debug Settings
 
