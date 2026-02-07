@@ -15,7 +15,9 @@ Stream PeppyMeter visualization to other devices on your network. The Volumio pl
 
 ## Client Installation
 
-On the remote machine (Debian-based Linux with a display):
+### Linux (Debian-based, with display)
+
+On the remote machine:
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh | bash
@@ -28,6 +30,64 @@ curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh
 ```
 
 Installation creates `~/peppy_remote/` with the client, Python environment, and desktop launchers: **PeppyMeter Remote** (start client) and **PeppyMeter Remote (Configure)** (wrench icon, opens the setup wizard). The installer installs `python3-tk` for the GUI wizard when a desktop is detected.
+
+### Windows (10/11)
+
+**Prerequisites:** The installer needs **Python 3.8+** and **Git**. If either is missing, the script checks, lists what’s missing, and asks: *“Install missing dependencies via winget? [Y/n]”*. Answer **Y** (or Enter) to install via **winget** (Windows Package Manager); you may see a UAC prompt. If you answer **n**, the script exits with manual install links. If **winget** is not available, install Python and Git manually, then run the installer again.
+
+**Execution policy (once):**
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+**One-liner install:**
+
+```powershell
+irm https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.ps1 | iex
+```
+
+**With options:**
+
+```powershell
+# Pre-configure server
+irm ... | iex -ArgumentList '-Server','volumio'
+
+# Custom install directory (default: %USERPROFILE%\peppy_remote)
+irm ... | iex -ArgumentList '-Dir','C:\peppy_remote'
+
+# Help
+irm ... | iex -ArgumentList '-Help'
+```
+
+**What the Windows installer does:**
+
+1. **Dependencies:** Checks for Python 3.8+ and Git. If missing, prompts to install via winget (Python.Python.3.12, Git.Git). After install, refreshes PATH and re-checks; if still not visible, asks you to close and reopen PowerShell and run the script again.
+2. **Directory:** Creates the install folder (default: `%USERPROFILE%\peppy_remote`). If it already exists, asks whether to remove and reinstall.
+3. **Downloads:** Fetches `peppy_remote.py`, `uninstall.ps1`, and icons.
+4. **Repos:** Clones PeppyMeter and PeppySpectrum via Git into `screensaver\peppymeter` and `screensaver\spectrum`.
+5. **Volumio handlers:** Downloads Volumio custom handlers and format icons into `screensaver\`.
+6. **Python env:** Creates a virtual environment in `venv\` and installs required packages (pygame, pillow, python-socketio, etc.).
+7. **Launchers:** Creates `peppy_remote.cmd` and `peppy_remote.ps1`. Optional Desktop and Start Menu shortcuts: **PeppyMeter Remote** (run client) and **PeppyMeter Remote (Configure)** (setup wizard).
+8. **Config:** Writes `config.json`; use `-Server` to pre-fill the server host.
+
+**Templates on Windows:** The client does **not** mount SMB. It uses **UNC paths** (e.g. `\\volumio\Internal Storage\peppy_screensaver\templates`). Ensure Volumio SMB is enabled and the share is reachable from Windows. You can also choose “local” in the wizard and point to a folder on your PC.
+
+**Running the client on Windows:**
+
+```powershell
+# From the install folder (e.g. %USERPROFILE%\peppy_remote)
+.\peppy_remote.cmd
+.\peppy_remote.cmd --windowed
+.\peppy_remote.cmd --config
+.\peppy_remote.cmd --server volumio
+.\peppy_remote.cmd --test
+.\peppy_remote.cmd --config-text
+```
+
+Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if shortcuts were created.
+
+**Uninstall (Windows):** From the install folder run `.\uninstall.ps1`. Removes the install directory and shortcuts. Python and Git are **not** removed. To specify path: `.\uninstall.ps1 -Dir "C:\Users\You\peppy_remote"`.
 
 ## Client Usage
 
@@ -75,12 +135,17 @@ Installation creates `~/peppy_remote/` with the client, Python environment, and 
 
 **No servers found**
 - Ensure Remote Display Server is enabled on the Volumio plugin.
-- Check network connectivity: `ping volumio.local`.
-- Try manual server: `~/peppy_remote/peppy_remote --server <ip_address>`.
+- Check network connectivity: `ping volumio.local` (Linux) or `ping volumio.local` / `ping <volumio_ip>` (Windows).
+- Try manual server: `~/peppy_remote/peppy_remote --server <ip_address>` (Linux) or `.\peppy_remote.cmd --server <ip_address>` (Windows).
 
-**SMB mount fails (templates)**
+**SMB mount fails (templates) – Linux**
 - Ensure Volumio SMB is enabled and accessible: `smbclient -L //volumio.local -N`.
 - Install `cifs-utils` if needed. Check sudoers entry for mount: `cat /etc/sudoers.d/peppy_remote`.
+
+**Templates not loading – Windows**
+- On Windows the client uses **UNC paths** (no SMB mount). Ensure Volumio SMB is enabled and reachable: in File Explorer try `\\volumio\Internal Storage` or `\\<volumio_ip>\Internal Storage`.
+- If UNC fails, use the config wizard and choose **local** templates; copy `Internal Storage\peppy_screensaver\templates` (and `templates_spectrum`) from the server to a folder on your PC and point the wizard there.
+- Check Windows Firewall allows SMB (File and Printer Sharing) for the relevant network.
 
 **Config fetch fails**
 - Test API: `curl "http://<server_ip>:3000/api/v1/pluginEndpoint?endpoint=peppy_screensaver&method=getRemoteConfig"`.
@@ -89,9 +154,18 @@ Installation creates `~/peppy_remote/` with the client, Python environment, and 
 **No audio levels**
 - Verify server is broadcasting: `nc -ul 5580` on client (replace 5580 with your Level Port).
 - Ensure music is playing on Volumio. Check firewall allows UDP on Level Port and Discovery Port.
+- On Windows, allow the client (or Python) for Private networks if discovery/levels fail.
 
-**Display issues ("windows not available")**
+**Display issues ("windows not available") – Linux**
 - Run on a system with X11/Wayland (desktop). Set `DISPLAY=:0` if needed.
 - Use `--windowed` for a normal movable window.
+
+**Windows – Dependencies not found after winget install**
+- Close PowerShell, open a **new** PowerShell, then run the install script again so the updated PATH (Python/Git) is visible.
+- If winget is missing, install [App Installer](https://apps.microsoft.com/store/detail/app-installer/9NBLGGH4NNS1) from Microsoft Store, or install Python and Git manually from [python.org](https://www.python.org/downloads/) and [git-scm.com](https://git-scm.com/download/win).
+
+**Windows – Script won’t run (execution policy)**
+- Run: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+- Or download `install.ps1` and run: `powershell -ExecutionPolicy Bypass -File install.ps1`
 
 For more detail, configuration options, and client settings, see the [peppy_remote repository](https://github.com/foonerd/peppy_remote).
