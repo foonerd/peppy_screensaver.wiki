@@ -75,7 +75,7 @@ To display the visualization on another device (Ubuntu, Raspberry Pi OS, etc.), 
 curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh | bash
 ```
 
-Then run `~/peppy_remote/peppy_remote` to auto-discover and connect. For configuration wizard: `~/peppy_remote/peppy_remote --config`. See [[Remote-Display]] for full documentation.
+Then run `~/peppy_remote/peppy_remote` to auto-discover and connect. For configuration: `~/peppy_remote/peppy_remote --config` (GUI wizard when display available) or `~/peppy_remote/peppy_remote --config-text` (terminal-only). See [[Remote-Display]] for full documentation.
 
 ## Architecture Detection
 

@@ -27,7 +27,7 @@ With server pre-configured:
 curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh | bash -s -- --server volumio
 ```
 
-Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` depending on installer) with the client, Python environment, and desktop launchers.
+Installation creates `~/peppy_remote/` with the client, Python environment, and desktop launchers: **PeppyMeter Remote** (start client) and **PeppyMeter Remote (Configure)** (wrench icon, opens the setup wizard). The installer installs `python3-tk` for the GUI wizard when a desktop is detected.
 
 ## Client Usage
 
@@ -38,8 +38,11 @@ Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` d
 # Connect to specific server (hostname or IP)
 ~/peppy_remote/peppy_remote --server volumio
 
-# Interactive configuration wizard
+# Configuration wizard (GUI when display + python3-tk available, else terminal)
 ~/peppy_remote/peppy_remote --config
+
+# Configuration wizard in terminal (text) only
+~/peppy_remote/peppy_remote --config-text
 
 # Simple test display (VU bars only)
 ~/peppy_remote/peppy_remote --test
@@ -52,7 +55,7 @@ Installation creates `~/peppy_remote/` (or `~/.local/share/peppy_screensaver/` d
 ~/peppy_remote/peppy_remote --decay-rate 0.97
 ```
 
-**Display options:** `--windowed` (movable window, default), `--fullscreen`. Or use the `--config` wizard to set windowed/frameless/fullscreen and position.
+**Display options:** `--windowed` (movable window, default), `--fullscreen`. Or use the `--config` wizard to set windowed/fullscreen, server, templates, spectrum, and debug options.
 
 **Debug options:** `--debug off|basic|verbose|trace`, `--trace-spectrum`, `--trace-network`
 
