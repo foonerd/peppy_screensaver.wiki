@@ -69,13 +69,27 @@ sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 
 ## Remote Display Client
 
-To display the visualization on another device (Ubuntu, Raspberry Pi OS, etc.), enable **Remote Display Server** in plugin settings, then install the standalone client on the remote machine:
+To display the visualization on another device, enable **Remote Display Server** in plugin settings, then install the standalone client on the remote machine.
+
+**Linux (Ubuntu, Raspberry Pi OS, etc.):**
 
 ```bash
 curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.sh | bash
 ```
 
-Then run `~/peppy_remote/peppy_remote` to auto-discover and connect. For configuration: `~/peppy_remote/peppy_remote --config` (GUI wizard when display available) or `~/peppy_remote/peppy_remote --config-text` (terminal-only). See [[Remote-Display]] for full documentation.
+Then run `~/peppy_remote/peppy_remote` to auto-discover and connect. For configuration: `~/peppy_remote/peppy_remote --config` (GUI wizard when display available) or `~/peppy_remote/peppy_remote --config-text` (terminal-only).
+
+**Windows (10/11):**
+
+The Windows client uses PowerShell. You need **Python 3.8+** and **Git**; if either is missing, the installer will check and ask whether to install them via **winget** (Windows Package Manager). One-liner:
+
+```powershell
+irm https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.ps1 | iex
+```
+
+Installs to `%USERPROFILE%\peppy_remote` by default and creates `peppy_remote.cmd` plus optional Desktop/Start Menu shortcuts. On Windows, templates use **UNC paths** (no SMB mount); ensure Volumio SMB is enabled and the share is reachable from the PC. Run the client with `.\peppy_remote.cmd`; configure with `.\peppy_remote.cmd --config`. Uninstall: `.\uninstall.ps1` from the install folder.
+
+See [[Remote-Display]] for full documentation (Linux and Windows), including dependency handling, launchers, UNC templates, and troubleshooting.
 
 ## Architecture Detection
 
