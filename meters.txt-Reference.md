@@ -229,6 +229,34 @@ playinfo.center = False
 | `playinfo.*.maxwidth` | Maximum width before scrolling |
 | `playinfo.center` | Center text: `True` or `False` |
 
+The same parameters apply to **next track** (queue position +1) by prefixing with `next.`: `playinfo.next.title.*`, `playinfo.next.artist.*`, `playinfo.next.album.*`. Each has its own position, color, and maxwidth. Uses the same font, scrolling, and anti-collision behavior as other playinfo text.
+
+```ini
+playinfo.next.title.pos = 830,205,bold
+playinfo.next.title.color = 200,200,200
+playinfo.next.title.maxwidth = 441
+playinfo.next.artist.pos = 830,40,bold
+playinfo.next.artist.color = 200,200,200
+playinfo.next.artist.maxwidth = 441
+playinfo.next.album.pos = 830,123,bold
+playinfo.next.album.color = 200,200,200
+playinfo.next.album.maxwidth = 441
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `playinfo.next.title.pos` | Position x,y,style for next track title |
+| `playinfo.next.title.color` | RGB color (defaults to font color if omitted) |
+| `playinfo.next.title.maxwidth` | Maximum width before scrolling (optional) |
+| `playinfo.next.artist.pos` | Position x,y,style for next track artist |
+| `playinfo.next.artist.color` | RGB color |
+| `playinfo.next.artist.maxwidth` | Maximum width (optional) |
+| `playinfo.next.album.pos` | Position x,y,style for next track album |
+| `playinfo.next.album.color` | RGB color |
+| `playinfo.next.album.maxwidth` | Maximum width (optional) |
+
+If a next.*.pos is not set, that field is not shown.
+
 ### Sample Rate and Format
 
 ```ini
