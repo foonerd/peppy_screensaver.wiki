@@ -772,6 +772,37 @@ Uses same angle convention as volume knob - see [Volume Knob Style](#knob-style)
 - Transparent PNG recommended
 - Center of rotation is center of image
 
+#### Progress Bar Markers (optional)
+
+You can add fixed signs or buttons along the progress bar (e.g. chapter marks). Markers are visual only (no click/touch). Up to 5 markers per section. Each marker has a position (0–100% along the bar) and either an image filename or a text label.
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.marker.N.pos` | Position along bar in percent (0–100). N = 1 to 5. |
+| `progress.marker.N.image` | PNG filename in meter folder (optional; use with or instead of label) |
+| `progress.marker.N.label` | Text label (optional; use with or instead of image) |
+
+At least one of `image` or `label` must be set for each marker. Position 0% = start of bar (left for horizontal, bottom for vertical); 100% = end.
+
+#### Progress Bar Head Icon (optional)
+
+A single icon that moves with the current progress (e.g. a forward arrow at the “head” of the bar). The head position matches bar orientation: **horizontal** bars move the icon left to right; **vertical** bars move it bottom to top.
+
+| Parameter | Description |
+|-----------|-------------|
+| `progress.head.image` | PNG filename in meter folder (e.g. forward arrow). Drawn centered at current progress. |
+| `progress.head.offset` | Pixel offset x,y (default 0,0) to nudge the head icon. |
+
+Example (markers + head icon):
+```ini
+progress.marker.1.pos = 0
+progress.marker.1.label = |
+progress.marker.2.pos = 100
+progress.marker.2.label = |
+progress.head.image = progress_head_arrow.png
+progress.head.offset = 0,0
+```
+
 #### Numeric Style
 
 Text percentage display.
@@ -800,6 +831,8 @@ Displays progress as "42%" text.
 | `slider` | tip (+ optional track) | travel, tip.offset, orientation |
 | `arc` | None | arc.width, arc.angle.start/end |
 | `knob` | knob.image | knob.angle.start/end |
+| (all) | optional marker images | marker.1–5.pos, marker.N.image or .label |
+| (all) | optional head icon | head.image, head.offset (moves with progress; matches orientation) |
 | `numeric` | None | font.size, color |
 
 ### LED Glow Effect
