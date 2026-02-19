@@ -244,7 +244,22 @@ playinfo.samplerate.maxwidth = 100
 ```ini
 time.remaining.pos = 585,605
 time.remaining.color = 255,255,255
+time.elapsed.pos = 400,605
+time.elapsed.color = 255,255,255
+time.total.pos = 520,605
+time.total.color = 255,255,255
 ```
+
+| Parameter | Description |
+|-----------|-------------|
+| `time.remaining.pos` | x,y position for time remaining (countdown) |
+| `time.remaining.color` | RGB color for time remaining |
+| `time.elapsed.pos` | x,y position for elapsed time (optional; when set, shows MM:SS from track start) |
+| `time.elapsed.color` | RGB color for elapsed time (defaults to time remaining color if omitted) |
+| `time.total.pos` | x,y position for total track duration (optional; when set, shows MM:SS) |
+| `time.total.color` | RGB color for total time (defaults to time remaining color if omitted) |
+
+Elapsed and total time use the same font as time remaining (`font.size.digi`) and the same layer composition as time remaining: they are cleared from the background before drawing and report dirty rects for updates. On cassette and turntable, they participate in overlap detection so that when reels or tonearm sweep over these areas, the labels are redrawn on top (no regression with anti-collision).
 
 ## Font Parameters
 
