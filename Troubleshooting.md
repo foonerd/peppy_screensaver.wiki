@@ -198,18 +198,20 @@ vinyl.center = 300,250
 
 ### Text Not Scrolling
 
-**Symptoms:** Long text truncated, no scroll
+**Symptoms:** Long text truncated, or no scrolling.
 
 **Causes:**
-- maxwidth not set
+- `maxwidth` not set (or box width too small)
 - Scrolling speed = 0
-- Scrolling mode wrong
+- Scrolling mode wrong (e.g. "Use skin value" but no speed in meters.txt)
 
-**Check:**
+**Check (artist/title/album):**
 ```ini
 playinfo.title.maxwidth = 300
 playinfo.scrolling.speed = 40
 ```
+
+**Ticker not showing:** Ensure `playinfo.ticker = True` and `playinfo.ticker.pos = x,y,style` are set in your meter section in meters.txt. Ticker width is always capped to the visible screen; see the [meters.txt reference](meters.txt-Reference) for all ticker options.
 
 ### Wrong Display Position
 

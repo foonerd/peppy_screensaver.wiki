@@ -111,13 +111,14 @@ Controls album art, vinyl, and cassette reel rotation.
 
 ## Scrolling Settings
 
+The plugin UI controls only scrolling **speed**. Scroll direction and the optional **ticker** (a single continuously looping line showing artist · title · album) are configured per theme in `meters.txt`; see the [meters.txt reference](meters.txt-Reference).
 
-| Setting                | Description                                     |
-| ---------------------- | ----------------------------------------------- |
-| Scrolling Mode         | Use skin value / System default (40) / Custom   |
-| Artist Scrolling Speed | Custom speed for artist text (5-200 pixels/sec) |
-| Title Scrolling Speed  | Custom speed for title text (5-200 pixels/sec)  |
-| Album Scrolling Speed  | Custom speed for album text (5-200 pixels/sec)  |
+| Setting                | Description                                                     |
+| ---------------------- | --------------------------------------------------------------- |
+| Scrolling Mode         | Use skin value / System default (40) / Custom                   |
+| Artist Scrolling Speed | Custom speed for artist text (5-200 pixels/sec)                |
+| Title Scrolling Speed  | Custom speed for title text (5-200 pixels/sec)                 |
+| Album Scrolling Speed  | Custom speed for album text (5-200 pixels/sec)                  |
 
 
 ### Scrolling Modes

@@ -44,7 +44,7 @@ When **Trace** level is selected, component switches appear. Each controls detai
 | Reel right | `[ReelRight]` | Spool angle, render decisions |
 | Tonearm | `[Tonearm]` | State machine, angles, RESTORE/CAPTURE |
 | Album art | `[AlbumArt]` | URL changes, rotation, cache hits |
-| Text scrolling | `[Scrolling]` | Offset, backing ops, STATIC/SCROLL mode |
+| Text scrolling (and ticker) | `[Scrolling]` | Offset, backing ops, STATIC/SCROLL mode, loop wrap for ticker |
 
 ### Indicators (6 switches)
 

@@ -325,6 +325,58 @@ playinfo.scrolling.speed.album = 20
 
 Per-field speeds override global speed.
 
+### Ticker (single scrolling line)
+
+A ticker shows artist, title, and album (and optionally "Next: ...") in one **continuously looping** scrolling line. It can **replace** the separate artist/title/album/next fields or **coexist** with them. All ticker options (direction, speed, separator, spacing, and position) are set per meter in `meters.txt`. The ticker uses the same layer composition as other text (clears from background, clips to box), so it is **collision-free**.
+
+```ini
+playinfo.ticker = True
+playinfo.ticker.replace = False
+playinfo.ticker.direction = rtl
+playinfo.ticker.append_next = True
+playinfo.ticker.pos = 40,420,regular
+playinfo.ticker.color = 255,255,255
+playinfo.ticker.maxwidth = 720
+playinfo.ticker.speed = 40
+playinfo.ticker.separator =  · 
+playinfo.ticker.space_between = 0
+playinfo.ticker.end_spaces = 8
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `playinfo.ticker` | Enable ticker: `True` or `False` |
+| `playinfo.ticker.replace` | If `True`, hide separate artist/title/album/next fields and show only the ticker |
+| `playinfo.ticker.direction` | Scroll direction: `rtl` (right-to-left, default) or `ltr` (left-to-right). When ltr/rtl, the line **loops** continuously with no pause. |
+| `playinfo.ticker.append_next` | If `True`, append " · Next: Artist - Title" when a next track is available. |
+| `playinfo.ticker.pos` | Position and font style: `x,y,style` (e.g. `40,420,regular`; style: light, regular, or bold). |
+| `playinfo.ticker.color` | RGB color (e.g. `255,255,255`). Defaults to title color if omitted. |
+| `playinfo.ticker.maxwidth` | Maximum width in pixels. **Always capped** to the visible width (screen width minus pos X), so the ticker never extends off-screen on small displays. Omit to use the full visible width. |
+| `playinfo.ticker.speed` | Scrolling speed in pixels per second (default: same as global `playinfo.scrolling.speed`). |
+| `playinfo.ticker.separator` | Character(s) between artist, title, and album (e.g. ` · `, ` - `, ` && `). Default is ` · ` if not set. |
+| `playinfo.ticker.space_between` | Number of spaces between each term and the separator (adds padding around the separator). Default 0. |
+| `playinfo.ticker.end_spaces` | Number of spaces after the text ends, forming the gap before the loop repeats. Default 8. Makes the loop gap predictable. |
+
+**Line format:** **Artist** + separator + **Title** + separator + **Album** (non-empty parts only; spacing from `space_between`). With `append_next = True`, **Next: NextArtist - NextTitle** is appended. The full line is then repeated three times with `end_spaces` after each copy, so it scrolls in a **continuous loop** with no pause at the end.
+
+**Example (copy into your meter section in meters.txt):**
+
+```ini
+# Ticker: single looping line (artist - title - album), right-to-left
+playinfo.ticker = True
+playinfo.ticker.replace = True
+playinfo.ticker.direction = rtl
+playinfo.ticker.append_next = True
+playinfo.ticker.pos = 40,420,regular
+playinfo.ticker.color = 255,255,255
+playinfo.ticker.speed = 40
+playinfo.ticker.separator =  - 
+playinfo.ticker.space_between = 1
+playinfo.ticker.end_spaces = 10
+```
+
+Omit `playinfo.ticker.maxwidth` to use the full visible width (always capped to the screen). Use `replace = False` to show the ticker alongside the normal artist/title/album lines. Use `separator =  && ` for "Artist && Title && Album", or leave separator unset for the default " · ".
+
 ## Spectrum Parameters
 
 ```ini
