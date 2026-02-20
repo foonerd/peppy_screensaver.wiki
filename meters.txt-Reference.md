@@ -269,25 +269,44 @@ playinfo.samplerate.maxwidth = 100
 
 ### Time Display
 
+Time remaining (countdown), elapsed time (MM:SS from track start), and total duration (MM:SS) can each have their own **position**, **color**, **font**, and **font size**. If you do not set a font or font size for a field, that field falls back to the global digital font: `font.size.digi` and the built-in digi TTF (DSEG7). This keeps older themes working without change.
+
 ```ini
-time.remaining.pos = 585,605
+time.remaining.pos = 585,605,bold
 time.remaining.color = 255,255,255
-time.elapsed.pos = 400,605
+time.remaining.font = fonts/MyDigi.ttf
+time.remaining.fontsize = 32
+time.elapsed.pos = 400,605,regular
 time.elapsed.color = 255,255,255
+time.elapsed.fontsize = 28
 time.total.pos = 520,605
 time.total.color = 255,255,255
+time.total.font = fonts/Another.ttf
+time.total.fontsize = 30
 ```
+
+Each `time.*.pos` can be **x,y** or **x,y,style**. The optional third value **style** selects which font to use for that field: `light`, `regular`, `bold`, or `digi`. If omitted (or set to `digi`), that field uses the per-field digi font (from `time.*.font` / `time.*.fontsize` or the default). If set to `light`, `regular`, or `bold`, the field uses the corresponding text font (`font.light`, `font.regular`, `font.bold`) instead of the digi font. This matches the same pattern as `playinfo.title.pos = 416,669,bold`.
 
 | Parameter | Description |
 |-----------|-------------|
-| `time.remaining.pos` | x,y position for time remaining (countdown) |
+| `time.remaining.pos` | x,y position, or x,y,style (style: `light` \| `regular` \| `bold` \| `digi`; omit = digi font) |
 | `time.remaining.color` | RGB color for time remaining |
-| `time.elapsed.pos` | x,y position for elapsed time (optional; when set, shows MM:SS from track start) |
+| `time.remaining.font` | **Optional.** Path to TTF for time remaining. Relative to meter folder or global font path. Omit to use the default digi font. |
+| `time.remaining.fontsize` | **Optional.** Font size in points for time remaining. Omit to use `font.size.digi`. |
+| `time.elapsed.pos` | x,y or x,y,style for elapsed time (optional; when set, shows MM:SS from track start) |
 | `time.elapsed.color` | RGB color for elapsed time (defaults to time remaining color if omitted) |
-| `time.total.pos` | x,y position for total track duration (optional; when set, shows MM:SS) |
+| `time.elapsed.font` | **Optional.** Path to TTF for elapsed time. Omit to use the default digi font. |
+| `time.elapsed.fontsize` | **Optional.** Font size for elapsed time. Omit to use `font.size.digi`. |
+| `time.total.pos` | x,y or x,y,style for total track duration (optional; when set, shows MM:SS) |
 | `time.total.color` | RGB color for total time (defaults to time remaining color if omitted) |
+| `time.total.font` | **Optional.** Path to TTF for total time. Omit to use the default digi font. |
+| `time.total.fontsize` | **Optional.** Font size for total time. Omit to use `font.size.digi`. |
 
-Elapsed and total time use the same font as time remaining (`font.size.digi`) and the same layer composition as time remaining: they are cleared from the background before drawing and report dirty rects for updates. On cassette and turntable, they participate in overlap detection so that when reels or tonearm sweep over these areas, the labels are redrawn on top (no regression with anti-collision).
+**Backward compatibility:** Older themes that use two-value pos (`x,y`) or only set `time.remaining.pos`, `time.remaining.color`, and optionally elapsed/total pos and colors (and do **not** set any `time.*.font` or `time.*.fontsize`) behave exactly as before: all three fields use the single digital font from `font.size.digi` and the built-in DSEG7 TTF.
+
+**Full control:** You can set a different font and/or size for remaining, elapsed, and total. Font paths are resolved in this order: absolute path (if the value starts with `/` or is absolute), then meter folder (skin directory), then global font path. If a path is not found, the default digi font is used.
+
+Time fields use the same layer composition as before: they are cleared from the background before drawing and report dirty rects for updates. On cassette and turntable, they participate in overlap detection so that when reels or tonearm sweep over these areas, the labels are redrawn on top.
 
 ## Font Parameters
 
@@ -304,7 +323,7 @@ font.color = 255,255,255
 | `font.size.light` | Light font size |
 | `font.size.regular` | Regular font size |
 | `font.size.bold` | Bold font size |
-| `font.size.digi` | Digital clock font size |
+| `font.size.digi` | Default digital clock font size. Used for **all** time fields (remaining, elapsed, total) when a field does not specify its own `time.*.fontsize`. Also used when no per-field font path is set (`time.*.font`). |
 | `font.color` | Default font color r,g,b |
 
 ## Scrolling Parameters

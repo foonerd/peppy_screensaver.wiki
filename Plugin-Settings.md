@@ -162,6 +162,8 @@ Prevents screen flicker during track changes by keeping the display running brie
 - **Freeze**: Shows track time at moment of pause (default)
 - **Countdown**: Shows time until display turns off (orange color)
 
+**Time fonts:** Position and color for time remaining, elapsed, and total are set in the plugin; **font and font size** for each of the three time fields are configured per theme in `meters.txt` (`time.remaining.font`, `time.remaining.fontsize`, and the same for elapsed and total). If not set, each field uses the global `font.size.digi` and the default digi TTF. See the [meters.txt reference — Time Display](meters.txt-Reference#time-display) for full control and backward compatibility.
+
 ### Queue Progress Mode
 
 Controls how cassette reels and turntable tonearm track playback progress:
