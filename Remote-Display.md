@@ -131,8 +131,6 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 6. **Metadata**: Client connects to Volumio socket.io for track info and album art URLs.
 7. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
 
-**Path-based album art:** When `albumart.source` is set in meters.txt, the client fetches album art from the Volumio server's `/albumartd` endpoint using the track URI. This works for remote clients because the server has filesystem access to the music library and serves the image over HTTP.
-
 ## Troubleshooting
 
 **No servers found**

@@ -90,7 +90,6 @@ albumart.rotation = True
 albumart.rotation.speed = 1.5
 albumart.mask = mask.png
 albumart.border = 2
-albumart.source = cover.jpg
 ```
 
 | Parameter | Description |
@@ -101,7 +100,6 @@ albumart.source = cover.jpg
 | `albumart.rotation.speed` | Rotation speed in RPM |
 | `albumart.mask` | Optional mask image for shaping |
 | `albumart.border` | Border width in pixels |
-| `albumart.source` | **Optional.** Load album art from a file in the track folder instead of metadata. Set to a filename (e.g. `cover.jpg`) to try that first, then fallbacks. When set (even empty), searches the track's album folder for: `cover.jpg`, `folder.jpg`, `albumart.jpg`, etc. Falls back to metadata album art if no file found. Works for local display and remote clients (peppy_remote). |
 
 ## Vinyl Turntable Parameters
 
