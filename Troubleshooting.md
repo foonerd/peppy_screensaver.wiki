@@ -166,6 +166,11 @@ sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 - Verify album art URL in Volumio works
 - Check network connectivity
 
+**Path-based album art (`albumart.source`):** When using `albumart.source` to load art from a file in the track folder (e.g. `cover.jpg`), ensure:
+- The track has a valid `uri` (local music library; web radio/streaming may not provide one)
+- The album folder contains the expected file (e.g. `cover.jpg`, `folder.jpg`)
+- For remote clients (peppy_remote), the Volumio server's `/albumartd` endpoint is used; the server must have filesystem access to the music library
+
 ### Rotation Not Working
 
 **Symptoms:** Vinyl/reels/album art static
