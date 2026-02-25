@@ -114,10 +114,12 @@ vinyl.direction = cw
 
 | Parameter | Description |
 |-----------|-------------|
-| `vinyl.filename` | PNG file for vinyl disc |
+| `vinyl.filename` | PNG file for vinyl disc. Accepts: (1) single filename = theme only (no album search, backward compat); (2) `filename,theme.png` = album folder first, theme file as fallback; (3) `,theme.png` = theme only. Local display only; remote clients use theme vinyl. |
 | `vinyl.pos` | Top-left position x,y |
 | `vinyl.center` | Rotation center point x,y |
 | `vinyl.direction` | Rotation direction: `cw` or `ccw` |
+
+*Examples:* `PLX_vinyl.png` (theme only) · `vinyl.jpg,PLX_vinyl.png` (album first, theme fallback) · `,PLX_vinyl.png` (theme only). Only the user-specified filename is searched in the album folder; no implicit fallbacks.
 
 ### Vinyl-Album Art Coupling
 
