@@ -114,7 +114,7 @@ vinyl.direction = cw
 
 | Parameter | Description |
 |-----------|-------------|
-| `vinyl.filename` | PNG file for vinyl disc. Accepts: (1) single filename = theme only (no album search, backward compat); (2) `filename,theme.png` = album folder first, theme file as fallback; (3) `,theme.png` = theme only. Local display only; remote clients use theme vinyl. |
+| `vinyl.filename` | PNG file for vinyl disc. Accepts: (1) single filename = theme only (no album search, backward compat); (2) `filename,theme.png` = album folder first, theme file as fallback; (3) `,theme.png` = theme only. Works on both local display and remote clients (remote fetches album-folder vinyl from server endpoint). |
 | `vinyl.pos` | Top-left position x,y |
 | `vinyl.center` | Rotation center point x,y |
 | `vinyl.direction` | Rotation direction: `cw` or `ccw` |
