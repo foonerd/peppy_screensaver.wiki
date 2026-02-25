@@ -109,6 +109,7 @@ Vinyl renders a spinning disc image beneath album art.
 vinyl.filename = vinyl_disc.png
 vinyl.pos = 269,42
 vinyl.center = 466,242
+vinyl.dimension = 432,432
 vinyl.direction = cw
 ```
 
@@ -117,6 +118,7 @@ vinyl.direction = cw
 | `vinyl.filename` | PNG file for vinyl disc. Accepts: (1) single filename = theme only (no album search, backward compat); (2) `filename,theme.png` = album folder first, theme file as fallback; (3) `,theme.png` = theme only. Works on both local display and remote clients (remote fetches album-folder vinyl from server endpoint). |
 | `vinyl.pos` | Top-left position x,y |
 | `vinyl.center` | Rotation center point x,y |
+| `vinyl.dimension` | Optional width,height for vinyl scaling before album art is composited. If omitted, vinyl uses native image size (backward compatible). |
 | `vinyl.direction` | Rotation direction: `cw` or `ccw` |
 
 *Examples:* `PLX_vinyl.png` (theme only) · `vinyl.jpg,PLX_vinyl.png` (album first, theme fallback) · `,PLX_vinyl.png` (theme only). Only the user-specified filename is searched in the album folder; no implicit fallbacks.
