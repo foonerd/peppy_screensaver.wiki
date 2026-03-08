@@ -13,6 +13,15 @@ Stream PeppyMeter visualization to other devices on your network. The Volumio pl
 5. Optionally adjust **Config Sync Interval** (default 1 second) to control how quickly remote clients detect config changes.
 6. Save settings. The server broadcasts discovery packets (default UDP 5579) and streams level data (default UDP 5580).
 
+### Runtime behavior by mode
+
+| Mode | Local rendering | Data broadcast |
+|------|------------------|----------------|
+| Server + Local | Standard render pipeline (meters/handlers/display updates) | Discovery + levels + spectrum |
+| Server Only | Dedicated headless runtime (no local display/render callbacks) | Discovery + levels + spectrum |
+
+In **Server Only** mode the plugin still runs metadata and random-meter sync logic for remote clients, but does not draw locally. On stop, the headless loop closes UDP sockets and the spectrum pipe handle before exit so a restart can bind the same ports cleanly.
+
 ## Client Installation
 
 ### Linux (Debian-based, with display)

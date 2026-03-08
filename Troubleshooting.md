@@ -117,6 +117,14 @@ sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 - Verify audio is playing
 - Check peppyalsa process is running
 
+### Server Only mode shows no local display
+
+**Symptoms:** Plugin is enabled with remote server active, but nothing is drawn on the Volumio screen.
+
+**Expected behavior:** When **Remote Display > Server Mode = Server Only**, the plugin runs headless and intentionally skips local window/render processing. It still streams discovery/level/spectrum data to remote clients.
+
+**If you want local rendering:** Change mode to **Server + Local** in plugin settings.
+
 ### High CPU Usage
 
 **Symptoms:** System sluggish, CPU higher than expected

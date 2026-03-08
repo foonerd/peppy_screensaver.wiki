@@ -190,8 +190,8 @@ Stream visualization data to remote displays on your network (e.g. another Pi or
 
 **Server modes:**
 
-- **Server Only**: Headless mode — streams data but shows no local display (for dedicated servers).
-- **Server + Local**: Streams data and shows visualization locally (default).
+- **Server Only**: Headless mode — runs dedicated network+metadata runtime only (no local render pipeline/window/display updates).
+- **Server + Local**: Streams data and shows visualization locally (default render pipeline).
 
 Clients discover the server via UDP broadcast (Discovery Port), receive meter level data on Meters Data Port, and spectrum FFT data on Spectrum Data Port. Configuration and templates are fetched from the plugin API and SMB.
 
