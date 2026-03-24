@@ -125,6 +125,17 @@ sudo chown -R volumio:volumio /data/plugins/user_interface/peppy_screensaver
 
 **If you want local rendering:** Change mode to **Server + Local** in plugin settings.
 
+### Remote client: version mismatch or client exits before meter
+
+**Symptoms:** peppy_remote shows a message about the server plugin being too old, version mismatch, or “server not reachable,” then exits; or it sits on “waiting for server” until timeout.
+
+**Checks:**
+- Use the same **release** for **peppy_remote** and **PeppyMeter Screensaver** (e.g. both 3.3.x). Run `peppy_remote --version` on the client and compare to the plugin version on Volumio.
+- From the client, confirm Volumio HTTP: `curl "http://<volumio_ip>:3000/api/v1/pluginEndpoint?endpoint=peppy_screensaver&method=getRemoteConfig"` (adjust IP/hostname). The client needs this during startup—not only UDP discovery.
+- If Volumio is slow to boot, increase **`--server-wait-timeout`** on the client (default 120 seconds).
+- On the server, **Verbose** debug can log **`client_version`** when remotes connect; use that to confirm what the client reports.
+- Avoid **`--skip-version-check`** except short tests; mismatched releases can misbehave.
+
 ### High CPU Usage
 
 **Symptoms:** System sluggish, CPU higher than expected

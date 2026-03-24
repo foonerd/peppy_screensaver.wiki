@@ -11,7 +11,7 @@ Stream PeppyMeter visualization to other devices on your network. The Volumio pl
    - **Server + Local**: Streams data and shows visualization on the Volumio display (default).
    - **Server Only**: Headless — streams data only, no local display.
 5. Optionally adjust **Config Sync Interval** (default 1 second) to control how quickly remote clients detect config changes.
-6. Save settings. The server broadcasts discovery packets (default UDP 5579) and streams level data (default UDP 5580).
+6. Save settings. The server broadcasts discovery packets (default UDP 5579; includes **`plugin_version`** when available), streams level data (default UDP 5580), and spectrum FFT data (default UDP 5581).
 
 ### Runtime behavior by mode
 
@@ -42,7 +42,7 @@ Installation creates `~/peppy_remote/` with the client, Python environment, and 
 
 ### Windows (10/11)
 
-**Prerequisites:** The installer needs **Python 3.8+** and **Git**. If either is missing, the script checks, lists what’s missing, and asks: *“Install missing dependencies via winget? [Y/n]”*. Answer **Y** (or Enter) to install via **winget** (Windows Package Manager); you may see a UAC prompt. If you answer **n**, the script exits with manual install links. If **winget** is not available, install Python and Git manually, then run the installer again.
+**Prerequisites:** The installer needs **Python 3.12+** and **Git** (Python version must match the server; Volumio uses 3.12). If either is missing, the script checks, lists what’s missing, and asks: *“Install missing dependencies via winget? [Y/n]”*. Answer **Y** (or Enter) to install via **winget** (Windows Package Manager); you may see a UAC prompt. If you answer **n**, the script exits with manual install links. If **winget** is not available, install Python and Git manually, then run the installer again.
 
 **Execution policy (once):**
 
@@ -56,22 +56,19 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 irm https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.ps1 | iex
 ```
 
-**With options:**
+**With options** (download the script first, then run with parameters; `iex` cannot pass arguments):
 
 ```powershell
-# Pre-configure server
-irm ... | iex -ArgumentList '-Server','volumio'
-
-# Custom install directory (default: %USERPROFILE%\peppy_remote)
-irm ... | iex -ArgumentList '-Dir','C:\peppy_remote'
-
-# Help
-irm ... | iex -ArgumentList '-Help'
+irm https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.ps1 -OutFile install.ps1
+.\install.ps1 -Server volumio
+.\install.ps1 -Dir C:\peppy_remote
+.\install.ps1 -b experimental   # peppy_screensaver branch (default: main)
+.\install.ps1 -Help
 ```
 
 **What the Windows installer does:**
 
-1. **Dependencies:** Checks for Python 3.8+ and Git. If missing, prompts to install via winget (Python.Python.3.12, Git.Git). After install, refreshes PATH and re-checks; if still not visible, asks you to close and reopen PowerShell and run the script again.
+1. **Dependencies:** Checks for Python 3.12+ and Git. If missing, prompts to install via winget (Python.Python.3.12, Git.Git). After install, refreshes PATH and re-checks; if still not visible, asks you to close and reopen PowerShell and run the script again.
 2. **Directory:** Creates the install folder (default: `%USERPROFILE%\peppy_remote`). If it already exists, asks whether to remove and reinstall.
 3. **Downloads:** Fetches `peppy_remote.py`, `uninstall.ps1`, and icons.
 4. **Repos:** Clones PeppyMeter and PeppySpectrum via Git into `screensaver\peppymeter` and `screensaver\spectrum`.
@@ -130,15 +127,26 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 
 **Spectrum options:** `--decay-rate 0.85-0.98` (lower = faster bar drop), `--spectrum-templates /path`
 
+**Version / HTTP wait:** `--server-wait-timeout <seconds>` (default 120) — how long to retry Volumio HTTP during the plugin version check. `--skip-version-check` skips the semver compare (not recommended for normal use). See [peppy_remote README — Version compatibility and startup](https://github.com/foonerd/peppy_remote/blob/main/README.md#version-compatibility-and-startup).
+
+### Version compatibility
+
+- Use the same **release** for **peppy_remote** and **PeppyMeter Screensaver** (e.g. both 3.3.2). Run `peppy_remote --version` on the client.
+- The client trusts **HTTP** `getRemoteConfig` for the server plugin version, not UDP discovery alone (discovery may include **`plugin_version`**, but it can reflect other devices on the LAN).
+- The server may log **`client_version`** from remote control messages when plugin **Debug Level** is **Verbose** or higher.
+- On the Volumio device, **`PEPPY_PLUGIN_VERSION`** can override the version seen by the plugin (development only; must match the installed code).
+
 ## How It Works
 
-1. **Discovery**: Server broadcasts on UDP (default 5579). Client discovers server and gets ports, config version, and active meter.
-2. **Config**: Client fetches `config.txt` from Volumio plugin API (`getRemoteConfig`). Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected.
-3. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
-4. **Meter Levels**: Server streams audio level data via UDP (default 5580).
-5. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.
-6. **Metadata**: Client connects to Volumio socket.io for track info and album art URLs.
-7. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
+1. **Discovery**: Server broadcasts on UDP (default 5579). Packets include ports, **`config_version`**, **`active_meter`**, and may include **`plugin_version`** (informational).
+2. **HTTP and version check**: Client waits for Volumio to answer **`getRemoteConfig`** and compares the plugin release with **peppy_remote** (unless `--skip-version-check`). Retries for up to **`--server-wait-timeout`** (default 120 s).
+3. **UDP sync screen**: Before the full meter starts, the client waits for the first UDP announcement so theme/random-meter state matches the server.
+4. **Config**: Client fetches `config.txt` via `getRemoteConfig`. Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected.
+5. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
+6. **Meter Levels**: Server streams audio level data via UDP (default 5580).
+7. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.
+8. **Metadata**: Client connects to Volumio socket.io (port 3000) for track info and album art URLs.
+9. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
 
 ## Troubleshooting
 
@@ -159,6 +167,13 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 **Config fetch fails**
 - Test API: `curl "http://<server_ip>:3000/api/v1/pluginEndpoint?endpoint=peppy_screensaver&method=getRemoteConfig"`.
 - Ensure the plugin is installed and running on Volumio.
+
+**Client exits after “waiting for server” / version mismatch**
+- Match **peppy_remote** to the **PeppyMeter Screensaver** version on Volumio; update either side so semver matches.
+- Ensure Volumio is fully up and port **3000** is reachable from the client (firewall, wrong IP, Wi‑Fi isolation).
+- Increase wait: `peppy_remote --server-wait-timeout 180` (or higher if the device is slow to boot).
+- Emergency only: `--skip-version-check` (unsupported if versions differ).
+- If the server plugin is too old to advertise a version in HTTP, update PeppyMeter Screensaver on Volumio.
 
 **No audio levels**
 - Verify server is broadcasting: `nc -ul 5580` on client (replace 5580 with your Level Port).
