@@ -50,6 +50,58 @@ meter.y = 0
 | `right.origin.x/y` | Right channel needle origin |
 | `meter.x/y` | Meter position offset |
 
+### Linear Meter Parameters
+
+```ini
+meter.type = linear
+channels = 2
+left.x = 6
+left.y = 4
+right.x = 6
+right.y = 4
+position.regular = 24
+step.width.regular = 16
+position.overload = 0
+step.width.overload = 0
+meter.x = 0
+meter.y = 0
+screen.bgr =
+direction = left-right
+indicator.type =
+flip.left.x =
+flip.right.x =
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `left.x` | Left channel indicator X offset within meter |
+| `left.y` | Left channel indicator Y offset within meter |
+| `right.x` | Right channel indicator X offset within meter |
+| `right.y` | Right channel indicator Y offset within meter |
+| `position.regular` | Number of regular (non-overload) steps |
+| `step.width.regular` | Pixel width per regular step |
+| `position.overload` | Number of overload steps (0 = none) |
+| `step.width.overload` | Pixel width per overload step |
+| `meter.x/y` | Meter position offset |
+| `screen.bgr` | Full screen background (optional) |
+| `direction` | Fill direction (see table below) |
+| `indicator.type` | Set to `single` for a moving indicator instead of a growing bar |
+| `flip.left.x` | Flip left channel image horizontally: `True` or omit |
+| `flip.right.x` | Flip right channel image horizontally: `True` or omit |
+
+#### Direction Values
+
+| Value | Behavior |
+|-------|----------|
+| `left-right` | Fills left to right (default) |
+| `right-left` | Fills right to left |
+| `bottom-top` | Fills bottom to top |
+| `top-bottom` | Fills top to bottom |
+| `edges-center` | Left channel fills inward from left edge, right channel fills inward from right edge |
+| `center-edges` | Left channel fills outward to left, right channel fills outward to right |
+
+When `indicator.type = single`, the indicator image moves in the specified direction instead of masking/clipping a bar.
+
 ### Mono (Single Channel) Meter
 
 For single meter display, use `channels = 1` and `mono.origin` instead of left/right:
