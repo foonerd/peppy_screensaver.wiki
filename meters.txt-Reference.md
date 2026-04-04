@@ -951,6 +951,7 @@ You can add fixed signs or buttons along the progress bar (e.g. chapter marks). 
 | `progress.marker.N.pos` | Position along bar in percent (0–100). N = 1 to 5. |
 | `progress.marker.N.image` | PNG filename in meter folder (optional; use with or instead of label) |
 | `progress.marker.N.label` | Text label (optional; use with or instead of image) |
+| `progress.marker.N.fontsize` | Font size in points for this marker's label (optional; defaults to progress.font.size, then font.size.regular) |
 
 At least one of `image` or `label` must be set for each marker. Position 0% = start of bar (left for horizontal, bottom for vertical); 100% = end.
 
