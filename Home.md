@@ -10,6 +10,7 @@ PeppyMeter Screensaver displays real-time audio visualizations including VU mete
 
 - [[Installation]] - Getting started
 - [[Plugin-Settings]] - UI configuration options
+- [[Backup-and-Restore]] - Continuity Engine: save and restore plugin settings across reinstalls
 - [[meters.txt-Reference]] - Skin configuration parameters
 - [[Spectrum-Configuration]] - Spectrum analyzer setup
 - [[Skin-Creation-Guide]] - Creating custom skins

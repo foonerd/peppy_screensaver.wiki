@@ -195,6 +195,26 @@ Stream visualization data to remote displays on your network (e.g. another Pi or
 
 Clients discover the server via UDP broadcast (Discovery Port), receive meter level data on Meters Data Port, and spectrum FFT data on Spectrum Data Port. Configuration and templates are fetched from the plugin API and SMB.
 
+## Backup and Restore
+
+The **Continuity Engine** saves named snapshots of your plugin settings to Internal Storage, where they survive plugin uninstall and reinstall. Use it before updates, before experiments, or to juggle multiple setups.
+
+
+| Control                 | Description                                                     |
+| ----------------------- | --------------------------------------------------------------- |
+| Backup name             | Short descriptive name for a new backup (max 64 chars)          |
+| Create backup           | Save current settings as a new backup under the typed name      |
+| Existing backups        | Dropdown of saved backups, newest first                         |
+| Restore selected backup | Replace current settings with the selected backup               |
+| Delete selected backup  | Permanently remove the selected backup from Internal Storage    |
+
+
+Each backup contains `config.json`, the PeppyMeter `config.txt`, and the PeppySpectrum `config.txt`, plus a manifest describing the backup. Backups live at `/data/INTERNAL/peppy_screensaver/backups/<n>/` and are never touched by plugin uninstall.
+
+Name collisions are rejected (delete the existing backup first). Disk-full and corrupt-backup cases are rejected before any live file is touched, so a failed restore cannot damage your current config.
+
+See [[Backup-and-Restore]] for the full guide.
+
 ## Debug Settings
 
 
