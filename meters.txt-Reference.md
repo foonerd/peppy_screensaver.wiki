@@ -172,6 +172,37 @@ albumart.border = 2
 | `albumart.mask` | Optional mask image for shaping |
 | `albumart.border` | Border width in pixels |
 
+## Folder Image Layer (decorative art from the track folder)
+
+An optional extra image taken from the **folder of the currently playing track**
+(e.g. a `back.png` backdrop or a `logo.png`). The image is fetched from the track's
+music folder on the device and scaled into the configured box. It updates when the
+track folder changes and is cached otherwise. For non-file sources (Spotify, web
+radio, etc.) no folder image is shown.
+
+```ini
+folderlayer.enabled = True
+folderlayer.files = back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png
+folderlayer.pos = 40,40
+folderlayer.dimension = 300,300
+folderlayer.scale = fit
+folderlayer.zorder = background
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `folderlayer.enabled` | Enable the layer: `True` / `False` (default `False`) |
+| `folderlayer.files` | Comma-separated candidate filenames, tried in order; first match in the track folder is used. Default: `back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png` |
+| `folderlayer.pos` | Position `x,y` of the layer box |
+| `folderlayer.dimension` | Width,height of the layer box |
+| `folderlayer.scale` | `fit` (preserve aspect ratio, centred in the box) or `stretch` (fill the box). Default `fit` |
+| `folderlayer.zorder` | `background` (drawn before the meters, like album art) or `overlay` (drawn above the meters, below the foreground mask). Default `overlay` |
+
+Notes:
+- Like album art, `background` z-order draws the image behind the needles; place it in a region that does not fight moving needles for the cleanest result.
+- Filenames are matched case-sensitively on the device filesystem, so list the case variants you expect.
+- Supported formats: png, jpg, jpeg, gif, webp.
+
 ## Vinyl Turntable Parameters
 
 Vinyl renders a spinning disc image beneath album art.
