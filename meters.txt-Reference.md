@@ -24,6 +24,25 @@ screen.bgr =
 | `fgr.filename` | Foreground overlay image filename |
 | `indicator.filename` | Needle/indicator image filename |
 | `screen.bgr` | Full screen background (optional) |
+| `meter.preview` | Theme gallery preview image for this meter section (optional; metadata only, not drawn at runtime) |
+
+### Theme gallery preview resolution
+
+The plugin **Browse themes** gallery picks one preview image per theme folder:
+
+1. **Tier 1 (folder):** `preview.png`, `preview.jpg`, `preview.jpeg`, `art.png`, or `art.jpg` in the theme folder — always wins when present.
+2. **Tier 1 fallback (meters.txt):** First valid file across all `[sections]`, in key order: `meter.preview` → `screen.bgr` → `bgr.filename`.
+
+`meter.preview` lets skin authors supply a dedicated thumbnail per meter section without using the live background. It is parsed by the Volumio plugin for gallery/diagnostics only; PeppyMeter draw handlers do not load it.
+
+Example:
+
+```ini
+[MyTurntable]
+meter.preview = turntable_preview.png
+screen.bgr = background.png
+bgr.filename = platter_bgr.png
+```
 
 ### Circular Meter Parameters
 

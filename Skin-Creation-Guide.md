@@ -32,6 +32,42 @@ Examples:
 - `800x480_SimpleMeter`
 - `1920x1080_CassetteDeck`
 
+## Preview images (theme gallery)
+
+The plugin **Browse themes** gallery shows one thumbnail per theme folder. You can supply previews in two ways:
+
+### Tier 1 — folder preview (recommended)
+
+Place one of these files in the theme folder root:
+
+| File | Notes |
+|------|-------|
+| `preview.png` | Preferred |
+| `preview.jpg` / `preview.jpeg` | Alternative |
+| `art.png` / `art.jpg` | Legacy/alternate name |
+
+When any folder preview exists, it is used for the gallery tile and **meters.txt keys are not consulted** for that theme.
+
+### Tier 1 fallback — meters.txt keys
+
+If no folder preview file exists, the gallery scans all `[section]` blocks in `meters.txt` and uses the **first valid file** found, in this key order:
+
+1. `meter.preview` — dedicated gallery thumbnail (optional; **not drawn at runtime**)
+2. `screen.bgr` — full-screen background
+3. `bgr.filename` — meter background
+
+Example per-section preview (used when no `preview.png` exists):
+
+```ini
+[VinylDeck]
+meter.preview = vinyl_gallery.png
+screen.bgr = background.png
+```
+
+### Debugging gallery resolution
+
+Set **Debug level** to Basic, Verbose, or Trace in plugin settings, open **Browse themes**, then check the Volumio log for lines prefixed with `peppy_screensaver: GALLERY:` — they show which file and source key were chosen for each theme.
+
 ## Image Requirements
 
 ### General
