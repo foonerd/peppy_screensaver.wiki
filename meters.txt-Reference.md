@@ -340,7 +340,13 @@ playinfo.type.color = 204,176,97
 playinfo.type.dimension = 53,53
 playinfo.samplerate.pos = 1030,300,bold
 playinfo.samplerate.maxwidth = 100
+playinfo.samplerate.color = 180,180,180
 ```
+
+| Parameter | Description |
+|-----------|-------------|
+| `playinfo.type.color` | RGB colour (`r,g,b`) for the format/type text and icon. |
+| `playinfo.samplerate.color` | RGB colour (`r,g,b`) for the samplerate text only. Optional; if omitted it falls back to `playinfo.type.color` (existing skins are unchanged). The format icon always uses `playinfo.type.color`. |
 
 ### Time Display
 
@@ -963,11 +969,11 @@ Uses same angle convention as volume knob - see [Volume Knob Style](#knob-style)
 
 #### Progress Bar Markers (optional)
 
-You can add fixed signs or buttons along the progress bar (e.g. chapter marks). Markers are visual only (no click/touch). Up to 5 markers per section. Each marker has a position (0–100% along the bar) and either an image filename or a text label.
+You can add fixed signs or buttons along the progress bar (e.g. chapter marks). Markers are visual only (no click/touch). Up to 10 markers per section. Each marker has a position (0–100% along the bar) and either an image filename or a text label. Markers must be numbered contiguously from 1; the first missing `.pos` stops parsing.
 
 | Parameter | Description |
 |-----------|-------------|
-| `progress.marker.N.pos` | Position along bar in percent (0–100). N = 1 to 5. |
+| `progress.marker.N.pos` | Position along bar in percent (0–100). N = 1 to 10. |
 | `progress.marker.N.image` | PNG filename in meter folder (optional; use with or instead of label) |
 | `progress.marker.N.label` | Text label (optional; use with or instead of image) |
 | `progress.marker.N.fontsize` | Font size in points for this marker's label (optional; defaults to progress.font.size, then font.size.regular) |
@@ -1021,7 +1027,7 @@ Displays progress as "42%" text.
 | `slider` | tip (+ optional track) | travel, tip.offset, orientation |
 | `arc` | None | arc.width, arc.angle.start/end |
 | `knob` | knob.image | knob.angle.start/end |
-| (all) | optional marker images | marker.1–5.pos, marker.N.image or .label |
+| (all) | optional marker images | marker.1–10.pos, marker.N.image or .label |
 | (all) | optional head icon | head.image, head.offset (moves with progress; matches orientation) |
 | `numeric` | None | font.size, color |
 
