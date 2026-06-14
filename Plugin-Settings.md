@@ -54,12 +54,54 @@ only when this is **on** *and* the active theme declares a fanart area
 (`fanart.pos` / `fanart.dimension` in `meters.txt` — see the
 [meters.txt reference](meters.txt-Reference#artist-fanart-slideshow-artist-photos--backgrounds)).
 
-Images are resolved from this cascade and cached on the device:
+Images are resolved from this cascade (first source that has images wins) and cached on the device:
 
-1. your personal artist-art folder (Volumio's artist images, by artist name);
-2. a `fanart` subfolder next to the playing track;
-3. fanart.tv (artist backgrounds, via MusicBrainz);
-4. Volumio's artist art proxy as a single-image fallback.
+1. **Personal artist‑art folder on the device** — `/data/albumart/personal/artist/<Artist>/`
+2. **`fanart` folder inside the artist's folder in your music library / NAS** — `…/<Artist>/fanart/` (the artist folder is the **parent of the album folders**, *not* inside an album)
+3. **fanart.tv** — artist backgrounds, looked up via MusicBrainz (needs a key)
+4. **Volumio's artist art proxy** — a single image, as a last resort
+
+```mermaid
+flowchart TD
+    A[Playing artist] --> B{"Personal folder has images?<br/>/data/albumart/personal/artist/&lt;Artist&gt;/"}
+    B -- yes --> Z([Show those images])
+    B -- no --> C{"&lt;Artist&gt;/fanart/ in your library / NAS?"}
+    C -- yes --> Z
+    C -- no --> D{"fanart.tv has art?<br/>(key + MusicBrainz match)"}
+    D -- yes --> Z
+    D -- no --> E([Volumio artist art - single image])
+```
+
+#### Using your own images (local / NAS) — recommended
+
+Put a **`fanart` folder inside the artist's folder** in your music library and drop images in it. The artist folder is the one that *contains the album folders* (the plugin walks track → album → **artist**). Your images take **priority over fanart.tv**, so this is how you curate exactly what's shown.
+
+```text
+<your library / NAS share>/
+├── Queen/                        ← artist folder
+│   ├── fanart/                   ← put slideshow images HERE
+│   │   ├── 01.jpg
+│   │   ├── 02.jpg
+│   │   └── 03.jpg
+│   ├── A Night at the Opera/     ← album
+│   │   └── 01 - Death on Two Legs.flac
+│   └── News of the World/        ← album
+│       └── ...
+└── Pink Floyd/                   ← another artist, its own fanart
+    ├── fanart/
+    │   ├── 01.jpg
+    │   └── 02.jpg
+    └── The Dark Side of the Moon/
+        └── ...
+```
+
+- **Where:** `…/<Artist>/fanart/` — at the **artist** level, next to the album folders. **Not** `…/<Artist>/<Album>/fanart/`.
+- **Formats:** `.jpg`, `.jpeg`, `.png`, `.webp` (up to 30 images).
+- **Order:** shown in filename order — name them `01`, `02`, `03`… to control the sequence.
+- **Priority:** if this folder exists for the artist, it is used **instead of** fanart.tv.
+- **Scope:** works for library / NAS / USB file playback (it needs the track's folder). Web radio and streaming have no folder, so they fall back to fanart.tv / Volumio art.
+- **Remote displays:** work too — the server resolves the folder and streams the images; nothing to set up on the client.
+- **Alternative (device, name‑keyed):** `/data/albumart/personal/artist/<Artist>/` — handy when there's no library folder (e.g. for streamed artists), but the `fanart` folder next to your music is the easiest.
 
 - **fanart.tv key mode**:
   - **Personal** (default, recommended): fanart.tv lookups use *your own* API key

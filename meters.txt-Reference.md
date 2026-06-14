@@ -233,14 +233,15 @@ An optional art element that shows **fanart for the playing artist** and steps
 through the available images. The image set is resolved by the plugin from this
 cascade and cached on the device:
 
-1. your personal artist-art folder (Volumio's artist images, keyed by artist name);
-2. a `fanart` subfolder next to the playing track;
+1. your personal artist-art folder on the device (`/data/albumart/personal/artist/<Artist>/`);
+2. a **`fanart` folder inside the artist's folder** in your music library/NAS (`…/<Artist>/fanart/` — the artist folder is the parent of the album folders, **not** inside an album);
 3. [fanart.tv](https://fanart.tv) (artist backgrounds, looked up via MusicBrainz);
 4. Volumio's artist art proxy (`meta.volumio.org`) as a single-image fallback.
 
 The slideshow advances one image per track within the same artist, and can also
 advance on a timer. For non-file / streaming sources without an identifiable
-artist, nothing is shown.
+artist, nothing is shown. Your own `<Artist>/fanart/` images take priority over
+fanart.tv — see [Plugin Settings → Using your own images](Plugin-Settings#using-your-own-images-local--nas--recommended) for the exact folder layout, formats and ordering.
 
 ```ini
 fanart.pos = 0,0
