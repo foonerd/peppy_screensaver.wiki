@@ -248,7 +248,7 @@ playinfo.artist.pos = 300,80,regular
 font.color = 255,255,255
 ```
 
-**Font style:** the optional third value on a `*.pos` field selects the font: `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (real italics for Latin/Cyrillic/Greek, upright for scripts that have no italic, and a regular-font fallback if no italic face is installed). Example: `playinfo.artist.pos = 300,80,italic`.
+**Font style:** the optional third value on a `*.pos` field selects the font: `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (real italics for Latin/Cyrillic/Greek, upright for scripts that have no italic, and a regular-font fallback if no italic face is installed). Example: `playinfo.artist.pos = 300,80,italic`. Each style takes its size from its bucket (`font.size.light` / `regular` / `bold` / `italic`); `font.size.italic` defaults to `font.size.regular`. This is how you size an italic ticker, e.g. `playinfo.ticker.pos = 100,400,italic` + `font.size.italic = 28`. (`font.italic` is the font **file**, not a size.)
 
 **Optional decorative art layers:** a skin can also show images from the playing
 track's folder (`folderlayer.*`, or several at once via `folderlayer.1.*` …

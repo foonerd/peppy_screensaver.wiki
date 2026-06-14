@@ -402,7 +402,7 @@ playinfo.center = False
 | `playinfo.*.maxwidth` | Maximum width before scrolling |
 | `playinfo.center` | Center text: `True` or `False` |
 
-**Font style values:** the position style field accepts `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (`font.italic`, defaulting to `PeppyFont-Italic.ttf`): genuine italics for Latin/Cyrillic/Greek and upright for scripts that have no italic (CJK, Arabic, Indic, etc.). If no italic face is installed, `italic` falls back to the regular font.
+**Font style values:** the position style field accepts `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (`font.italic`, defaulting to `PeppyFont-Italic.ttf`): genuine italics for Latin/Cyrillic/Greek and upright for scripts that have no italic (CJK, Arabic, Indic, etc.). If no italic face is installed, `italic` falls back to the regular font. The italic size is set by `font.size.italic` (defaults to `font.size.regular`) — note `font.italic` is the **font file path**, not a size.
 
 The same parameters apply to **next track** (queue position +1) by prefixing with `next.`: `playinfo.next.title.*`, `playinfo.next.artist.*`, `playinfo.next.album.*`. Each has its own position, color, and maxwidth. Uses the same font, scrolling, and anti-collision behavior as other playinfo text.
 
@@ -496,6 +496,7 @@ font.size.light = 25
 font.size.regular = 20
 font.size.bold = 25
 font.size.digi = 30
+font.size.italic = 20
 font.color = 255,255,255
 ```
 
@@ -505,7 +506,10 @@ font.color = 255,255,255
 | `font.size.regular` | Regular font size |
 | `font.size.bold` | Bold font size |
 | `font.size.digi` | Default digital clock font size. Used for **all** time fields (remaining, elapsed, total) when a field does not specify its own `time.*.fontsize`. Also used when no per-field font path is set (`time.*.font`). |
+| `font.size.italic` | **Optional.** Size for text styled `italic` (including an italic ticker). Omit to use `font.size.regular`, so existing themes are unchanged. |
 | `font.color` | Default font color r,g,b |
+
+**Sizing text by style:** each text element picks a style via the 3rd value of its `*.pos` key (`light` / `regular` / `bold` / `italic`), and that style sets the size from its bucket above — `light` → `font.size.light`, `regular` → `font.size.regular`, `bold` → `font.size.bold`, `italic` → `font.size.italic` (default `font.size.regular`). This applies to artist/title/album, the **ticker**, and next-track text. (Volume, progress, and time fields have their own dedicated size keys.)
 
 ## Scrolling Parameters
 
