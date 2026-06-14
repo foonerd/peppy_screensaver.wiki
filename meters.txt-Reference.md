@@ -330,10 +330,12 @@ playinfo.center = False
 
 | Parameter | Description |
 |-----------|-------------|
-| `playinfo.*.pos` | Position x,y,style (style: bold/regular/light) |
+| `playinfo.*.pos` | Position x,y,style (style: bold/regular/light/italic) |
 | `playinfo.*.color` | RGB color r,g,b |
 | `playinfo.*.maxwidth` | Maximum width before scrolling |
 | `playinfo.center` | Center text: `True` or `False` |
+
+**Font style values:** the position style field accepts `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (`font.italic`, defaulting to `PeppyFont-Italic.ttf`): genuine italics for Latin/Cyrillic/Greek and upright for scripts that have no italic (CJK, Arabic, Indic, etc.). If no italic face is installed, `italic` falls back to the regular font.
 
 The same parameters apply to **next track** (queue position +1) by prefixing with `next.`: `playinfo.next.title.*`, `playinfo.next.artist.*`, `playinfo.next.album.*`. Each has its own position, color, and maxwidth. Uses the same font, scrolling, and anti-collision behavior as other playinfo text.
 
