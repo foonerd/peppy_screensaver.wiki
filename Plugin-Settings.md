@@ -33,7 +33,8 @@ so a normal Apply never deletes anything).
 | Browse themes | button | — | Opens a gallery of preview images for installed themes. Click a theme name under its preview to apply it. |
 | Theme to remove | dropdown | — none — | Select an installed theme to delete. It is removed from both the meter and spectrum templates, after a confirmation dialog. Deleted built-in themes return after a plugin update or reinstall. |
 | Artist fanart slideshow | On/Off | Off | Master switch for the artist fanart slideshow. |
-| Personal fanart.tv key | text | (empty) | Optional personal [fanart.tv](https://fanart.tv) API key. |
+| fanart.tv key | Personal / Project | Personal | Which [fanart.tv](https://fanart.tv) API key to use. *Project* uses the plugin's built-in key (testing/development only). |
+| Personal fanart.tv key | text | (empty) | Your own fanart.tv API key. Required when key mode is *Personal*. |
 | Fanart change interval | 0–3600 | 0 | Seconds between automatic fanart image changes. `0` = change only when the track changes. |
 
 ### Theme Gallery
@@ -58,11 +59,17 @@ Images are resolved from this cascade and cached on the device:
 3. fanart.tv (artist backgrounds, via MusicBrainz);
 4. Volumio's artist art proxy as a single-image fallback.
 
-- **Personal fanart.tv key**: fanart.tv works out of the box using the plugin's
-  built-in project key. If you have your own fanart.tv account, paste your personal
-  API key here; it is sent to fanart.tv as your *client key* so lookups draw on your
-  own account. Leave it blank to use the built-in key. Get a key at fanart.tv
-  (Account > API).
+- **fanart.tv key mode**:
+  - **Personal** (default, recommended): fanart.tv lookups use *your own* API key
+    (entered below) as the `api_key`. This is required for general use — register a
+    project at fanart.tv (Account > API) to get a key. If the key is blank, the
+    fanart.tv tier is skipped and the slideshow falls back to local art and Volumio's
+    artist art.
+    > **Why personal?** The built-in project key is tied to the plugin author's
+    > fanart.tv account; using your own key keeps lookups on your account and avoids
+    > overloading a shared key.
+  - **Project** (testing/development only): uses the plugin's built-in key. Convenient
+    for quick testing, but not intended for everyday use.
 - **Fanart change interval**: with `0` (default) the image changes only on track
   change. Set a value in seconds to also cross to the next image on a timer.
 - The slideshow works identically on remote displays.
