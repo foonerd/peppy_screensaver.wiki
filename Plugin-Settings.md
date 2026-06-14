@@ -36,6 +36,8 @@ so a normal Apply never deletes anything).
 | fanart.tv key | Personal / Project | Personal | Which [fanart.tv](https://fanart.tv) API key to use. *Project* uses the plugin's built-in key (testing/development only). |
 | Personal fanart.tv key | text | (empty) | Your own fanart.tv API key. Required when key mode is *Personal*. |
 | Fanart change interval | 0–3600 | 0 | Seconds between automatic fanart image changes. `0` = change only when the track changes. |
+| Fanart transition | None / Fade / Merge | None | How the slideshow changes between images (background-area fanart only). |
+| Transition duration | 50–3000 ms | 600 | Length of the fanart transition. |
 
 ### Theme Gallery
 
@@ -72,6 +74,11 @@ Images are resolved from this cascade and cached on the device:
     for quick testing, but not intended for everyday use.
 - **Fanart change interval**: with `0` (default) the image changes only on track
   change. Set a value in seconds to also cross to the next image on a timer.
+- **Fanart transition**: how the slideshow moves between images — **None** (instant
+  cut), **Fade in/out** (old fades out, new fades in), or **Merge** (the two images
+  cross-fade) — with a configurable **duration** (default 600 ms). Transitions apply
+  to background-area fanart only (an overlay fanart always cuts), and are separate
+  from the screensaver's start/stop transition in *Animation Settings*.
 - The slideshow works identically on remote displays.
 
 ## VU-Meter Settings
