@@ -250,9 +250,10 @@ font.color = 255,255,255
 
 **Font style:** the optional third value on a `*.pos` field selects the font: `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (real italics for Latin/Cyrillic/Greek, upright for scripts that have no italic, and a regular-font fallback if no italic face is installed). Example: `playinfo.artist.pos = 300,80,italic`.
 
-**Optional decorative art layers:** a skin can also show an image from the playing
-track's folder (`folderlayer.*`) or an artist fanart slideshow (`fanart.*`). Both
-support `background` / `overlay` z-order. See
+**Optional decorative art layers:** a skin can also show images from the playing
+track's folder (`folderlayer.*`, or several at once via `folderlayer.1.*` …
+`folderlayer.5.*` - e.g. back cover in one place and band logo in another) or an
+artist fanart slideshow (`fanart.*`). All support `background` / `overlay` z-order. See
 [Folder Image Layer](meters.txt-Reference#folder-image-layer-decorative-art-from-the-track-folder)
 and [Artist Fanart Slideshow](meters.txt-Reference#artist-fanart-slideshow-artist-photos--backgrounds)
 in the meters.txt reference. (The fanart slideshow also needs the listener to enable

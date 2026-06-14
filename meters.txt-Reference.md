@@ -180,9 +180,36 @@ music folder on the device and scaled into the configured box. It updates when t
 track folder changes and is cached otherwise. For non-file sources (Spotify, web
 radio, etc.) no folder image is shown.
 
+A skin can declare **multiple independent folder-image layers** - for example the album **back cover** in one place and the band **logo** in another. Use the indexed form `folderlayer.N.*` (N = 1 to 5); each layer has its own files, position, size, scale and z-order. The legacy single, non-indexed `folderlayer.*` (which needs `folderlayer.enabled = True`) still works and can be combined with indexed layers.
+
+```ini
+# Layer 1: album back cover, behind the meters
+folderlayer.1.files = back.png,Back.png,back.jpg,Back.jpg
+folderlayer.1.pos = 40,40
+folderlayer.1.dimension = 300,300
+folderlayer.1.scale = fit
+folderlayer.1.zorder = background
+
+# Layer 2: band logo, above the meters, elsewhere on screen
+folderlayer.2.files = logo.png,Logo.png
+folderlayer.2.pos = 980,40
+folderlayer.2.dimension = 240,120
+folderlayer.2.zorder = overlay
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `folderlayer.N.files` | Comma-separated candidate filenames, tried in order; first match in the track folder is used. Default: `back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png` |
+| `folderlayer.N.pos` | Position `x,y` of the layer box. **Required** - declaring `.pos` + `.dimension` is what enables an indexed layer |
+| `folderlayer.N.dimension` | Width,height of the layer box. **Required** |
+| `folderlayer.N.scale` | `fit` (preserve aspect ratio, centred in the box) or `stretch` (fill the box). Default `fit` |
+| `folderlayer.N.zorder` | `background` (drawn before the meters, like album art) or `overlay` (drawn above the meters, below the foreground mask). Default `overlay` |
+
+Legacy single-layer form (still supported, backward compatible):
+
 ```ini
 folderlayer.enabled = True
-folderlayer.files = back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png
+folderlayer.files = back.png,Back.png,logo.png,Logo.png
 folderlayer.pos = 40,40
 folderlayer.dimension = 300,300
 folderlayer.scale = fit
@@ -191,14 +218,11 @@ folderlayer.zorder = background
 
 | Parameter | Description |
 |-----------|-------------|
-| `folderlayer.enabled` | Enable the layer: `True` / `False` (default `False`) |
-| `folderlayer.files` | Comma-separated candidate filenames, tried in order; first match in the track folder is used. Default: `back.png,Back.png,back.jpg,Back.jpg,logo.png,Logo.png` |
-| `folderlayer.pos` | Position `x,y` of the layer box |
-| `folderlayer.dimension` | Width,height of the layer box |
-| `folderlayer.scale` | `fit` (preserve aspect ratio, centred in the box) or `stretch` (fill the box). Default `fit` |
-| `folderlayer.zorder` | `background` (drawn before the meters, like album art) or `overlay` (drawn above the meters, below the foreground mask). Default `overlay` |
+| `folderlayer.enabled` | Enable the legacy single layer: `True` / `False` (default `False`) |
+| `folderlayer.files` / `.pos` / `.dimension` / `.scale` / `.zorder` | Same meaning as the indexed keys above |
 
 Notes:
+- Up to **5** indexed layers (`folderlayer.1.*` … `folderlayer.5.*`), plus the optional legacy layer.
 - Like album art, `background` z-order draws the image behind the needles; place it in a region that does not fight moving needles for the cleanest result.
 - Filenames are matched case-sensitively on the device filesystem, so list the case variants you expect.
 - Supported formats: png, jpg, jpeg, gif, webp.
