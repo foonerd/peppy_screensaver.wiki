@@ -148,6 +148,23 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 8. **Metadata**: Client connects to Volumio socket.io (port 3000) for track info and album art URLs.
 9. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
 
+## Server API (handler manifest)
+
+The plugin exposes a **server-authoritative handler manifest** so a remote client can run byte-identical handler code to the server it connects to, without depending on a particular GitHub branch or a hardcoded file list:
+
+- `peppy_screensaver_manifest` — returns the plugin version, an `api` / `min_remote_api` contract, a `capabilities` list, and the exact set of handler (`.py`) and font files the plugin runs, each with a `sha256` and size. The list is generated live from disk, so it can never drift from what actually ships.
+- `peppy_screensaver_file` — returns a single manifest-listed handler or font as base64 (with its `sha256`). Strictly whitelisted by filename (no path traversal): `POST { endpoint: 'peppy_screensaver_file', data: { kind: 'handler'|'font', name } }`.
+
+Example:
+
+```bash
+curl -s -X POST 'http://<server_ip>:3000/api/v1/pluginEndpoint' \
+  -H 'Content-Type: application/json' \
+  -d '{"endpoint":"peppy_screensaver_manifest"}'
+```
+
+This is the foundation for runtime handler sync (a remote can fetch the manifest, diff by `sha256`, and pull only changed files from the server). Today's remote installs handlers at install time; the manifest enables self-healing, branchless upgrades in a future client release.
+
 ## Troubleshooting
 
 **No servers found**
