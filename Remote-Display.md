@@ -182,6 +182,13 @@ The remote client uses this on connect: it fetches the manifest, diffs by `sha25
 - If UNC fails, use the config wizard and choose **local** templates; copy `Internal Storage\peppy_screensaver\templates` (and `templates_spectrum`) from the server to a folder on your PC and point the wizard there.
 - Check Windows Firewall allows SMB (File and Printer Sharing) for the relevant network.
 
+**Install fails with a 404 / "file not found"**
+- This means the chosen **branch** doesn't contain a file - almost always a branch mix-up. Two things must use the same branch: the installer you download **and** the branch flag.
+- Use `-b`/`--both` so *both* repos (peppy_remote + peppy_screensaver) use one branch; setting only `--screensaver-branch` (or `-ScreensaverBranch`) leaves the remote files on the wrong branch.
+- Experimental build:
+  - Linux: `curl -sSL https://raw.githubusercontent.com/foonerd/peppy_remote/experimental/install.sh | bash -s -- -b experimental`
+  - Windows: `irm https://raw.githubusercontent.com/foonerd/peppy_remote/experimental/install.ps1 -OutFile install.ps1` then `powershell -ExecutionPolicy Bypass -File install.ps1 -b experimental`
+
 **Config fetch fails**
 - Test API: `curl "http://<server_ip>:3000/api/v1/pluginEndpoint?endpoint=peppy_screensaver&method=getRemoteConfig"`.
 - Ensure the plugin is installed and running on Volumio.
