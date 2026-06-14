@@ -140,13 +140,14 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 
 1. **Discovery**: Server broadcasts on UDP (default 5579). Packets include ports, **`config_version`**, **`active_meter`**, and may include **`plugin_version`** (informational).
 2. **HTTP and version check**: Client waits for Volumio to answer **`getRemoteConfig`** and compares the plugin release with **peppy_remote** (unless `--skip-version-check`). Retries for up to **`--server-wait-timeout`** (default 120 s).
-3. **UDP sync screen**: Before the full meter starts, the client waits for the first UDP announcement so theme/random-meter state matches the server.
-4. **Config**: Client fetches `config.txt` via `getRemoteConfig`. Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected.
-5. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
-6. **Meter Levels**: Server streams audio level data via UDP (default 5580).
-7. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.
-8. **Metadata**: Client connects to Volumio socket.io (port 3000) for track info and album art URLs.
-9. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
+3. **Handler sync**: Client fetches the handler manifest and pulls any handler/font files whose `sha256` differs from the server (integrity-checked, atomic; no-op on older servers), so it runs the same code as the server.
+4. **UDP sync screen**: Before the full meter starts, the client waits for the first UDP announcement so theme/random-meter state matches the server.
+5. **Config**: Client fetches `config.txt` via `getRemoteConfig`. Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected.
+6. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
+7. **Meter Levels**: Server streams audio level data via UDP (default 5580).
+8. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.
+9. **Metadata**: Client connects to Volumio socket.io (port 3000) for track info and album art URLs.
+10. **Rendering**: Client uses the same Volumio PeppyMeter rendering code (turntable, cassette, meters, spectrum, indicators).
 
 ## Server API (handler manifest)
 
@@ -163,7 +164,7 @@ curl -s -X POST 'http://<server_ip>:3000/api/v1/pluginEndpoint' \
   -d '{"endpoint":"peppy_screensaver_manifest"}'
 ```
 
-This is the foundation for runtime handler sync (a remote can fetch the manifest, diff by `sha256`, and pull only changed files from the server). Today's remote installs handlers at install time; the manifest enables self-healing, branchless upgrades in a future client release.
+The remote client uses this on connect: it fetches the manifest, diffs by `sha256`, and pulls only changed handler/font files from the server (atomic, integrity-checked), then keeps going with the bundled files if the server is older and has no manifest. This makes the client **self-healing and branchless** - it always runs the same handler code as the server it connects to, so adding a handler module to the plugin never requires an installer change. The version footlock still gates gross incompatibility (different `major.minor.patch`); the sync corrects same-version handler drift.
 
 ## Troubleshooting
 
