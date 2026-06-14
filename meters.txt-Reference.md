@@ -203,6 +203,47 @@ Notes:
 - Filenames are matched case-sensitively on the device filesystem, so list the case variants you expect.
 - Supported formats: png, jpg, jpeg, gif, webp.
 
+## Artist Fanart Slideshow (artist photos / backgrounds)
+
+An optional art element that shows **fanart for the playing artist** and steps
+through the available images. The image set is resolved by the plugin from this
+cascade and cached on the device:
+
+1. your personal artist-art folder (Volumio's artist images, keyed by artist name);
+2. a `fanart` subfolder next to the playing track;
+3. [fanart.tv](https://fanart.tv) (artist backgrounds, looked up via MusicBrainz);
+4. Volumio's artist art proxy (`meta.volumio.org`) as a single-image fallback.
+
+The slideshow advances one image per track within the same artist, and can also
+advance on a timer. For non-file / streaming sources without an identifiable
+artist, nothing is shown.
+
+```ini
+fanart.pos = 0,0
+fanart.dimension = 1280,720
+fanart.scale = fit
+fanart.zorder = background
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `fanart.pos` | Position `x,y` of the fanart box. **Required** to enable the element. |
+| `fanart.dimension` | Width,height of the fanart box. **Required** to enable the element. |
+| `fanart.scale` | `fit` (preserve aspect ratio, centred in the box) or `stretch` (fill the box). Default `fit` |
+| `fanart.zorder` | `background` (drawn before the meters, like album art) or `overlay` (drawn above the meters, below the foreground mask). Default `background` |
+
+Notes:
+- **There is no `fanart.enabled` key.** A skin *offers* the element by declaring
+  `fanart.pos` and `fanart.dimension`. It only renders when the user also turns on
+  **Artist fanart slideshow** in the plugin's **Themes & Artwork** settings (a master
+  switch). This keeps shipped skins quiet unless the listener opts in.
+- The change interval and an optional personal fanart.tv key are **global** plugin
+  settings, not skin keys. See the [Plugin Settings — Themes & Artwork](Plugin-Settings#themes--artwork).
+- `background` z-order is the usual choice for a full-screen artist backdrop behind
+  the meters; use `overlay` only for a small framed photo above the visualisation.
+- Works identically on the local screensaver and remote displays (the image set is
+  resolved by the plugin and streamed over HTTP).
+
 ## Vinyl Turntable Parameters
 
 Vinyl renders a spinning disc image beneath album art.

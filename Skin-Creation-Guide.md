@@ -135,15 +135,23 @@ Set **Debug level** to Basic, Verbose, or Trace in plugin settings, open **Brows
 Bottom to top:
 
 1. **Background** (bgr.filename)
-2. **Meters/Spectrum** - VU needles and spectrum bars
-3. **Reels** - Cassette reels
-4. **Vinyl** - Turntable disc
-5. **Album Art** - Cover image
-6. **Tonearm** - Turntable arm
-7. **Text/Metadata** - Track info, time
-8. **Foreground** (fgr.filename)
+2. *Decorative art (background z-order)* — folder image / artist fanart when set to `zorder = background`
+3. **Meters/Spectrum** - VU needles and spectrum bars
+4. **Reels** - Cassette reels
+5. **Vinyl** - Turntable disc
+6. **Album Art** - Cover image
+7. **Tonearm** - Turntable arm
+8. **Text/Metadata** - Track info, time
+9. *Decorative art (overlay z-order)* — folder image / artist fanart when set to `zorder = overlay`
+10. **Foreground** (fgr.filename)
 
 Design your images knowing this layer order.
+
+The optional **folder image** and **artist fanart** layers can sit either before the
+meters (`zorder = background`, like album art) or above the dynamic content but below
+the foreground mask (`zorder = overlay`). See the meters.txt reference for both:
+[Folder Image Layer](meters.txt-Reference#folder-image-layer-decorative-art-from-the-track-folder)
+and [Artist Fanart Slideshow](meters.txt-Reference#artist-fanart-slideshow-artist-photos--backgrounds).
 
 ## Skin Type Detection
 
@@ -241,6 +249,14 @@ font.color = 255,255,255
 ```
 
 **Font style:** the optional third value on a `*.pos` field selects the font: `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (real italics for Latin/Cyrillic/Greek, upright for scripts that have no italic, and a regular-font fallback if no italic face is installed). Example: `playinfo.artist.pos = 300,80,italic`.
+
+**Optional decorative art layers:** a skin can also show an image from the playing
+track's folder (`folderlayer.*`) or an artist fanart slideshow (`fanart.*`). Both
+support `background` / `overlay` z-order. See
+[Folder Image Layer](meters.txt-Reference#folder-image-layer-decorative-art-from-the-track-folder)
+and [Artist Fanart Slideshow](meters.txt-Reference#artist-fanart-slideshow-artist-photos--backgrounds)
+in the meters.txt reference. (The fanart slideshow also needs the listener to enable
+it in the plugin's Themes & Artwork settings.)
 
 ## Creating a Turntable Skin
 

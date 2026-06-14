@@ -21,6 +21,52 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | Needle Cache         | Cache rotated needle images (reduces CPU, uses more RAM) |
 
 
+## Themes & Artwork
+
+Browse and manage meter themes, and configure the artist fanart slideshow. The
+section has a single **Apply** button: it saves the fanart settings, and removes a
+theme only when you explicitly pick one (the remove dropdown defaults to *— none —*,
+so a normal Apply never deletes anything).
+
+| Setting | Options | Default | Description |
+| ------- | ------- | ------- | ----------- |
+| Browse themes | button | — | Opens a gallery of preview images for installed themes. Click a theme name under its preview to apply it. |
+| Theme to remove | dropdown | — none — | Select an installed theme to delete. It is removed from both the meter and spectrum templates, after a confirmation dialog. Deleted built-in themes return after a plugin update or reinstall. |
+| Artist fanart slideshow | On/Off | Off | Master switch for the artist fanart slideshow. |
+| Personal fanart.tv key | text | (empty) | Optional personal [fanart.tv](https://fanart.tv) API key. |
+| Fanart change interval | 0–3600 | 0 | Seconds between automatic fanart image changes. `0` = change only when the track changes. |
+
+### Theme Gallery
+
+The gallery thumbnails use `preview.png` (or `preview.jpg` / `art.*`) when present in
+the theme folder, otherwise `meter.preview`, `screen.bgr`, or `bgr.filename` from
+`meters.txt`. See the [Skin Creation Guide](Skin-Creation-Guide) for how to ship a
+preview image with a theme.
+
+### Artist Fanart Slideshow
+
+When enabled, themes that declare a fanart area show photos of the playing artist,
+stepping through the available images. This is a **master switch**: fanart appears
+only when this is **on** *and* the active theme declares a fanart area
+(`fanart.pos` / `fanart.dimension` in `meters.txt` — see the
+[meters.txt reference](meters.txt-Reference#artist-fanart-slideshow-artist-photos--backgrounds)).
+
+Images are resolved from this cascade and cached on the device:
+
+1. your personal artist-art folder (Volumio's artist images, by artist name);
+2. a `fanart` subfolder next to the playing track;
+3. fanart.tv (artist backgrounds, via MusicBrainz);
+4. Volumio's artist art proxy as a single-image fallback.
+
+- **Personal fanart.tv key**: fanart.tv works out of the box using the plugin's
+  built-in project key. If you have your own fanart.tv account, paste your personal
+  API key here; it is sent to fanart.tv as your *client key* so lookups draw on your
+  own account. Leave it blank to use the built-in key. Get a key at fanart.tv
+  (Account > API).
+- **Fanart change interval**: with `0` (default) the image changes only on track
+  change. Set a value in seconds to also cross to the next image on a timer.
+- The slideshow works identically on remote displays.
+
 ## VU-Meter Settings
 
 Template/meter selection and randomization options.
