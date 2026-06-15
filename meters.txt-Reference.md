@@ -793,6 +793,8 @@ volume.slider.tip = fader_tip.png
 volume.slider.orientation = vertical
 volume.slider.travel = 5,211
 volume.slider.tip.offset = 0,0
+volume.fill.color = 200,0,0
+volume.fill.width = 10
 ```
 
 | Parameter | Description |
@@ -802,6 +804,10 @@ volume.slider.tip.offset = 0,0
 | `volume.slider.orientation` | `vertical` or `horizontal` |
 | `volume.slider.travel` | Pixel range start,end for tip movement |
 | `volume.slider.tip.offset` | Tip anchor offset x,y |
+| `volume.fill.color` | **Optional.** RGB colour of a fill/tail drawn from the zero end up to the knob (like the progress bar). Omit = no fill (knob only). Lets you combine an image knob **and** a coloured tail. |
+| `volume.fill.width` | **Optional.** Fill thickness in pixels across the track. Defaults to the knob's cross-axis size and is **capped** at it (so the fill always sits within the knob's footprint — no redraw artefacts). |
+
+**Knob + fill (slider + bar combined):** set `volume.fill.color` alongside `volume.slider.tip`. The fill is drawn from the zero end (bottom for vertical, left for horizontal) up to the knob, centred on the knob and below it. This is the volume equivalent of the progress bar's filled portion. Without `volume.fill.color`, behaviour is unchanged (knob only).
 
 **Travel Calculation**
 
