@@ -795,6 +795,7 @@ volume.slider.travel = 5,211
 volume.slider.tip.offset = 0,0
 volume.fill.color = 200,0,0
 volume.fill.width = 10
+volume.fill.offset = 0,0
 ```
 
 | Parameter | Description |
@@ -805,9 +806,12 @@ volume.fill.width = 10
 | `volume.slider.travel` | Pixel range start,end for tip movement |
 | `volume.slider.tip.offset` | Tip anchor offset x,y |
 | `volume.fill.color` | **Optional.** RGB colour of a fill/tail drawn from the zero end up to the knob (like the progress bar). Omit = no fill (knob only). Lets you combine an image knob **and** a coloured tail. |
-| `volume.fill.width` | **Optional.** Fill thickness in pixels across the track. Defaults to the knob's cross-axis size and is **capped** at it (so the fill always sits within the knob's footprint — no redraw artefacts). |
+| `volume.fill.width` | **Optional.** Fill thickness in pixels across the track. Defaults to the knob's cross-axis size. Any width is allowed (not capped). |
+| `volume.fill.offset` | **Optional.** `dx,dy` nudge of the fill from the knob-centred position, so it lines up with the visual groove when the knob image isn't groove-centred. Default `0,0`. |
 
-**Knob + fill (slider + bar combined):** set `volume.fill.color` alongside `volume.slider.tip`. The fill is drawn from the zero end (bottom for vertical, left for horizontal) up to the knob, centred on the knob and below it. This is the volume equivalent of the progress bar's filled portion. Without `volume.fill.color`, behaviour is unchanged (knob only).
+**Knob + fill (slider + bar combined):** set `volume.fill.color` alongside `volume.slider.tip`. The fill is drawn from the zero end (bottom for vertical, left for horizontal) up to the knob, centred on the knob (plus `volume.fill.offset`) and below it. This is the volume equivalent of the progress bar's filled portion. Without `volume.fill.color`, behaviour is unchanged (knob only).
+
+**Aligning the fill to the groove:** the fill defaults to the knob's centre. If your knob/fader image isn't centred over the visual track, use `volume.fill.offset` to move the fill onto the groove and `volume.fill.width` to match the groove width — both are free and the dirty-rect is sized to fit, so there are no redraw artefacts. To frame the fill, put the track slot as a transparent cutout in the foreground (`fgr.filename`): the fill (and knob) sit under the foreground and show through the slot.
 
 **Travel Calculation**
 
