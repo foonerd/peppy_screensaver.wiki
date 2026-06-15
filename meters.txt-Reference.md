@@ -796,6 +796,7 @@ volume.slider.tip.offset = 0,0
 volume.fill.color = 200,0,0
 volume.fill.width = 10
 volume.fill.offset = 0,0
+volume.fill.radius = 5
 ```
 
 | Parameter | Description |
@@ -808,6 +809,7 @@ volume.fill.offset = 0,0
 | `volume.fill.color` | **Optional.** RGB colour of a fill/tail drawn from the zero end up to the knob (like the progress bar). Omit = no fill (knob only). Lets you combine an image knob **and** a coloured tail. |
 | `volume.fill.width` | **Optional.** Fill thickness in pixels across the track. Defaults to the knob's cross-axis size. Any width is allowed (not capped). |
 | `volume.fill.offset` | **Optional.** `dx,dy` nudge of the fill from the knob-centred position, so it lines up with the visual groove when the knob image isn't groove-centred. Default `0,0`. |
+| `volume.fill.radius` | **Optional.** Corner radius in pixels for rounded fill ends (e.g. to match a slot with a rounded top/bottom). `0` = square (default). A radius of about half the fill width gives a capsule/pill shape. |
 
 **Knob + fill (slider + bar combined):** set `volume.fill.color` alongside `volume.slider.tip`. The fill is drawn from the zero end (bottom for vertical, left for horizontal) up to the knob, centred on the knob (plus `volume.fill.offset`) and below it. This is the volume equivalent of the progress bar's filled portion. Without `volume.fill.color`, behaviour is unchanged (knob only).
 
