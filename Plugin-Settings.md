@@ -192,12 +192,14 @@ Controls album art, vinyl, and cassette reel rotation.
 | Setting                 | Range                  | Default | Description                                    |
 | ----------------------- | ---------------------- | ------- | ---------------------------------------------- |
 | Rotation Quality        | Low/Medium/High/Custom | Medium  | Rotation smoothness vs CPU usage               |
-| Rotation FPS            | 4-30                   | 8       | Custom rotation update rate                    |
-| Vinyl Rotation Speed    | 0.1-5.0                | 1.0     | Album art/vinyl rotation multiplier            |
-| Left Spool Speed        | 0.1-5.0                | 1.0     | Left cassette reel multiplier                  |
-| Right Spool Speed       | 0.1-5.0                | 1.0     | Right cassette reel multiplier                 |
+| Rotation FPS            | 4-30                   | 8       | Update rate (Custom quality only)              |
+| Vinyl Rotation Speed    | 0.1-5.0                | 1.0     | Album art/vinyl rotation multiplier (Custom quality only) |
+| Left Spool Speed        | 0.1-5.0                | 1.0     | Left cassette reel multiplier (Custom quality only) |
+| Right Spool Speed       | 0.1-5.0                | 1.0     | Right cassette reel multiplier (Custom quality only) |
 | Adaptive Spool Speeds   | On/Off                 | Off     | Dynamic spool speed based on playback progress |
 | Reel Rotation Direction | CCW/CW                 | CCW     | Cassette reel rotation direction               |
+
+> The Rotation FPS and the speed multipliers (vinyl, left/right spool) are shown and applied only when **Rotation Quality = Custom**. On the Low/Medium/High presets the multipliers are treated as `1.0` (the skin's own rotation speed is used as-is); your custom values are kept and reappear when you switch back to Custom. Adaptive Spool Speeds still works on any quality.
 
 
 ### Rotation Quality Presets
