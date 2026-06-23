@@ -61,6 +61,14 @@ Images are resolved from this cascade (first source that has images wins) and ca
 3. **fanart.tv** — artist backgrounds, looked up via MusicBrainz (needs a key)
 4. **Volumio's artist art proxy** — a single image, as a last resort
 
+**Cache behaviour:** the plugin copies resolved images into  
+`/data/plugins/user_interface/peppy_screensaver/fanart-cache/<artist-slug>/`  
+for display (served via `/albumart?sectionimage=…`). That folder is **not** where you edit images — put your files in the source folders above.
+
+- **Local folders (1 and 2):** when you add, remove or replace images, the plugin detects the change automatically on the next track (or on the next timed fanart advance, if configured). No manual cache clearing is usually needed.
+- **Online sources (fanart.tv / Volumio art):** cached for up to **14 days**.
+- **Manual refresh:** in **Themes & Artwork**, use **Clear fanart cache** to wipe cached copies immediately and restart the screensaver. This does not delete your NAS or personal source folders; it only removes the plugin's working copies (MusicBrainz ID cache `mbid.json` is kept).
+
 ```mermaid
 flowchart TD
     A[Playing artist] --> B{"Personal folder has images?<br/>/data/albumart/personal/artist/&lt;Artist&gt;/"}
