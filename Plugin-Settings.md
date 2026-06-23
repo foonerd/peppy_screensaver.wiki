@@ -36,6 +36,7 @@ so a normal Apply never deletes anything).
 | fanart.tv key | Personal / Project | Personal | Which [fanart.tv](https://fanart.tv) API key to use. *Project* uses the plugin's built-in key (testing/development only). |
 | Personal fanart.tv key | text | (empty) | Your own fanart.tv API key. Required when key mode is *Personal*. |
 | Fanart change interval | 0–3600 | 0 | Seconds between automatic fanart image changes. `0` = change only when the track changes. |
+| Fanart order | Sequential / Random | Sequential | **Sequential** follows filename order. **Random** picks a different image each advance. The current image is kept when random meter mode switches skins (same artist). |
 | Fanart transition | None / Fade / Merge | None | How the slideshow changes between images (background-area fanart only). |
 | Transition duration | 50–3000 ms | 600 | Length of the fanart transition. |
 
