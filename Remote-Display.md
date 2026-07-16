@@ -72,7 +72,7 @@ irm https://raw.githubusercontent.com/foonerd/peppy_remote/main/install.ps1 -Out
 2. **Directory:** Creates the install folder (default: `%USERPROFILE%\peppy_remote`). If it already exists, asks whether to remove and reinstall.
 3. **Downloads:** Fetches `peppy_remote.py`, `uninstall.ps1`, and icons.
 4. **Repos:** Clones PeppyMeter and PeppySpectrum via Git into `screensaver\peppymeter` and `screensaver\spectrum`.
-5. **Volumio handlers:** Downloads Volumio custom handlers and format icons into `screensaver\`.
+5. **Volumio handlers:** Downloads Volumio custom handlers and format icons into `screensaver\`. Stock icons are the plugin defaults; a skin can still override per type with `<meter_folder>/format-icons/{fmt}.png|.svg` when that meter folder is available to the client (same as on the host).
 6. **Python env:** Creates a virtual environment in `venv\` and installs required packages (pygame, pillow, python-socketio, etc.).
 7. **Launchers:** Creates `peppy_remote.cmd` and `peppy_remote.ps1`. Optional Desktop and Start Menu shortcuts: **PeppyMeter Remote** (run client) and **PeppyMeter Remote (Configure)** (setup wizard).
 8. **Config:** Writes `config.json`; use `-Server` to pre-fill the server host.

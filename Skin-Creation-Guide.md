@@ -260,6 +260,11 @@ and [Artist Fanart Slideshow](meters.txt-Reference#artist-fanart-slideshow-artis
 in the meters.txt reference. (The fanart slideshow also needs the listener to enable
 it in the plugin's Themes & Artwork settings.)
 
+**Custom format (type) icons:** put `{fmt}.png` or `{fmt}.svg` under
+`<meter_folder>/format-icons/` (e.g. `flac.png`, `wav.png`). PNG keeps authored
+colours; SVG is tinted with `playinfo.type.color`. See meters.txt-Reference
+(Sample Rate and Format).
+
 ## Creating a Turntable Skin
 
 ### Required Elements

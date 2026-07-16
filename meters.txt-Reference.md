@@ -452,8 +452,25 @@ playinfo.samplerate.color = 180,180,180
 
 | Parameter | Description |
 |-----------|-------------|
-| `playinfo.type.color` | RGB colour (`r,g,b`) for the format/type text and icon. |
+| `playinfo.type.color` | RGB colour (`r,g,b`) for the format/type text and **SVG** icon tint. |
 | `playinfo.samplerate.color` | RGB colour (`r,g,b`) for the samplerate text only. Optional; if omitted it falls back to `playinfo.type.color` (existing skins are unchanged). The format icon always uses `playinfo.type.color`. |
+
+**Custom format icons (per skin):** place files in the meter folder under `format-icons/`:
+
+```
+MyMeter/format-icons/flac.png
+MyMeter/format-icons/wav.png
+MyMeter/format-icons/mp3.png
+```
+
+Resolution order for a given type (e.g. `flac`):
+
+1. `<meter_folder>/format-icons/{fmt}.png` (authored colours preserved — not tinted)
+2. `<meter_folder>/format-icons/{fmt}.svg` (tinted with `playinfo.type.color`)
+3. Plugin / Volumio stock SVG (existing behaviour)
+4. Short text fallback (`flac` → `flac`)
+
+Omit the skin files and behaviour is unchanged.
 
 ### Time Display
 
