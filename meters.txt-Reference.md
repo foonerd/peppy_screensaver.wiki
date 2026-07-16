@@ -462,19 +462,38 @@ playinfo.samplerate.maxwidth = 100
 playinfo.samplerate.color = 180,180,180
 ```
 
+Text-only example (no dimension needed):
+
+```ini
+playinfo.type.pos = 838,285
+playinfo.type.color = 204,176,97
+playinfo.type.mode = text
+playinfo.type.fontsize = 18
+```
+
 | Parameter | Description |
 |-----------|-------------|
+| `playinfo.type.pos` | **Required** for any type display. Top-left origin (`x,y`). |
+| `playinfo.type.dimension` | Box size (`w,h`). Rules depend on mode (see table below). |
 | `playinfo.type.color` | RGB colour (`r,g,b`) for the format/type text and **SVG** icon tint. |
 | `playinfo.type.mode` | How to show the type area: `icon` (default), `text`, or `both`. Skin value wins over the plugin Display setting when set to a valid mode. |
-| `playinfo.type.fontsize` | Point size for type text (`text` / `both` / missing-icon fallback). Skin-only. If omitted: `min(samplerate style size, max(10, 0.45 * type height))`. Uses the same font face as the samplerate field. |
+| `playinfo.type.fontsize` | Point size for type text (`text` / `both` / missing-icon fallback). Skin-only. Uses the same font face as the samplerate field. If set, that size wins. If omitted and a real type box exists: `min(samplerate style size, max(10, 0.45 * type height))`. If omitted and there is no real box (`text` mode without dimension): samplerate style size. |
 | `playinfo.samplerate.color` | RGB colour (`r,g,b`) for the samplerate text only. Optional; if omitted it falls back to `playinfo.type.color` (existing skins are unchanged). The format icon always uses `playinfo.type.color`. |
+
+**`playinfo.type.dimension` by mode**
+
+| Mode | `pos` | `dimension` |
+|------|-------|-------------|
+| `text` | Required | **Optional.** Omit it for a label that auto-sizes like a time field (drawn at the top-left of `pos`). If you set a real box (for example `53,53`), the label is centered in that box. `1,1` is treated as "no box" (same as omitting); you do not need `1,1` as a workaround. |
+| `icon` | Required | **Required.** A real width and height. Missing or `1,1` means no type draw (the plugin will not invent a box). |
+| `both` | Required | **Required.** Same as `icon`. |
 
 **Display modes**
 
 | Mode | Behaviour |
 |------|-----------|
 | `icon` | Format icon only (default; same as older skins). If no icon file exists, shows the full text label centered in the type rectangle. |
-| `text` | Text label only (codecs UPPERCASE such as FLAC, MP3, DSD; services in proper case such as Tidal, Qobuz, Spotify, Webradio). |
+| `text` | Text label only (codecs UPPERCASE such as FLAC, MP3, DSD; services in proper case such as Tidal, Qobuz, Spotify, Webradio). Without a real dimension: blit at `pos` and clear/blit using the label size. With a real dimension: center in the box. |
 | `both` | Icon on the left, text on the right inside `playinfo.type.dimension`, 3px gap, text clipped if too wide. |
 
 **Precedence for mode:** valid `playinfo.type.mode` in this meter section, else valid `playinfo.type.mode` in `config.txt` `[current]` (plugin Display setting), else `icon`.

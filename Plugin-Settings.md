@@ -16,7 +16,7 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | Meter                | Select active meter skin                                 |
 | Meter Position       | Window position: centered or manual coordinates          |
 | Position X/Y         | Manual position coordinates (when not centered)          |
-| Format / type display | Icon, Text, or Icon and text for the track format/service area (`playinfo.type`). Stored in `config.txt` as `playinfo.type.mode`. A skin may override with `playinfo.type.mode` in `meters.txt`. |
+| Format / type display | Icon, Text, or Icon and text for the track format/service area (`playinfo.type`). Stored in `config.txt` as `playinfo.type.mode`. A skin may override with `playinfo.type.mode` in `meters.txt`. Skin `playinfo.type.dimension` rules still apply: required for icon/both; optional for text (omit for auto-size at `pos`). |
 | Start/Stop Animation | Enable fade animation on start/stop                      |
 | Smooth Buffer        | Audio smoothing buffer size                              |
 | Needle Cache         | Cache rotated needle images (reduces CPU, uses more RAM) |

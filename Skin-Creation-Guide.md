@@ -264,6 +264,9 @@ it in the plugin's Themes & Artwork settings.)
 `<meter_folder>/format-icons/` (e.g. `flac.png`, `wav.png`). PNG keeps authored
 colours; SVG is tinted with `playinfo.type.color`. Optional skin keys:
 `playinfo.type.mode` (`icon` / `text` / `both`) and `playinfo.type.fontsize`.
+For `mode = text` you only need `playinfo.type.pos` (and optional
+`fontsize` / `color`); omit `playinfo.type.dimension` unless you want a
+fixed box to center in. For `icon` or `both`, `dimension` is required.
 See meters.txt-Reference (Sample Rate and Format).
 
 ## Creating a Turntable Skin
