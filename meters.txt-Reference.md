@@ -195,6 +195,7 @@ folderlayer.2.files = logo.png,Logo.png
 folderlayer.2.pos = 980,40
 folderlayer.2.dimension = 240,120
 folderlayer.2.zorder = overlay
+folderlayer.2.border = 2
 ```
 
 | Parameter | Description |
@@ -204,6 +205,7 @@ folderlayer.2.zorder = overlay
 | `folderlayer.N.dimension` | Width,height of the layer box. **Required** |
 | `folderlayer.N.scale` | `fit` (preserve aspect ratio, centred in the box) or `stretch` (fill the box). Default `fit` |
 | `folderlayer.N.zorder` | `background` (drawn before the meters, like album art) or `overlay` (drawn above the meters, below the foreground mask). Default `overlay` |
+| `folderlayer.N.border` | **Optional.** Border thickness in pixels around the layer box (same model as `albumart.border`). Colour uses global `font.color`. `0` or omit = no border (default). |
 
 Legacy single-layer form (still supported, backward compatible):
 
@@ -214,18 +216,20 @@ folderlayer.pos = 40,40
 folderlayer.dimension = 300,300
 folderlayer.scale = fit
 folderlayer.zorder = background
+folderlayer.border = 2
 ```
 
 | Parameter | Description |
 |-----------|-------------|
 | `folderlayer.enabled` | Enable the legacy single layer: `True` / `False` (default `False`) |
-| `folderlayer.files` / `.pos` / `.dimension` / `.scale` / `.zorder` | Same meaning as the indexed keys above |
+| `folderlayer.files` / `.pos` / `.dimension` / `.scale` / `.zorder` / `.border` | Same meaning as the indexed keys above |
 
 Notes:
 - Up to **5** indexed layers (`folderlayer.1.*` … `folderlayer.5.*`), plus the optional legacy layer.
 - Like album art, `background` z-order draws the image behind the needles; place it in a region that does not fight moving needles for the cleanest result.
 - Filenames are matched case-sensitively on the device filesystem, so list the case variants you expect.
 - Supported formats: png, jpg, jpeg, gif, webp.
+- The border frames the configured **box** (`pos` / `dimension`), not the fitted image inside it.
 
 ## Artist Fanart Slideshow (artist photos / backgrounds)
 

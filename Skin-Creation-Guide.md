@@ -253,7 +253,8 @@ font.color = 255,255,255
 **Optional decorative art layers:** a skin can also show images from the playing
 track's folder (`folderlayer.*`, or several at once via `folderlayer.1.*` …
 `folderlayer.5.*` - e.g. back cover in one place and band logo in another) or an
-artist fanart slideshow (`fanart.*`). All support `background` / `overlay` z-order. See
+artist fanart slideshow (`fanart.*`). All support `background` / `overlay` z-order;
+folder layers also accept `.border` (px) like `albumart.border`. See
 [Folder Image Layer](meters.txt-Reference#folder-image-layer-decorative-art-from-the-track-folder)
 and [Artist Fanart Slideshow](meters.txt-Reference#artist-fanart-slideshow-artist-photos--backgrounds)
 in the meters.txt reference. (The fanart slideshow also needs the listener to enable
