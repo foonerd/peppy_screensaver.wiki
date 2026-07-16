@@ -262,8 +262,9 @@ it in the plugin's Themes & Artwork settings.)
 
 **Custom format (type) icons:** put `{fmt}.png` or `{fmt}.svg` under
 `<meter_folder>/format-icons/` (e.g. `flac.png`, `wav.png`). PNG keeps authored
-colours; SVG is tinted with `playinfo.type.color`. See meters.txt-Reference
-(Sample Rate and Format).
+colours; SVG is tinted with `playinfo.type.color`. Optional skin keys:
+`playinfo.type.mode` (`icon` / `text` / `both`) and `playinfo.type.fontsize`.
+See meters.txt-Reference (Sample Rate and Format).
 
 ## Creating a Turntable Skin
 

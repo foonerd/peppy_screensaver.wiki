@@ -156,6 +156,8 @@ The plugin exposes a **server-authoritative handler manifest** so a remote clien
 - `peppy_screensaver_manifest` — returns the plugin version, an `api` / `min_remote_api` contract, a `capabilities` list, and the exact set of handler (`.py`) and font files the plugin runs, each with a `sha256` and size. The list is generated live from disk, so it can never drift from what actually ships.
 - `peppy_screensaver_file` — returns a single manifest-listed handler or font as base64 (with its `sha256`). Strictly whitelisted by filename (no path traversal): `POST { endpoint: 'peppy_screensaver_file', data: { kind: 'handler'|'font', name } }`.
 
+Capability `type_display_mode` means the server supports format/type display modes (`icon` / `text` / `both`) via shared helper `volumio_typeformat.py` (synced with other `volumio_*.py` handlers). Skin `playinfo.type.mode` and the host Display setting apply on the remote the same way as on Volumio.
+
 Example:
 
 ```bash

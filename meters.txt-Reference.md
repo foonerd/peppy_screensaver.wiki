@@ -455,6 +455,8 @@ If a next.*.pos is not set, that field is not shown.
 playinfo.type.pos = 838,285
 playinfo.type.color = 204,176,97
 playinfo.type.dimension = 53,53
+playinfo.type.mode = icon
+playinfo.type.fontsize = 18
 playinfo.samplerate.pos = 1030,300,bold
 playinfo.samplerate.maxwidth = 100
 playinfo.samplerate.color = 180,180,180
@@ -463,7 +465,19 @@ playinfo.samplerate.color = 180,180,180
 | Parameter | Description |
 |-----------|-------------|
 | `playinfo.type.color` | RGB colour (`r,g,b`) for the format/type text and **SVG** icon tint. |
+| `playinfo.type.mode` | How to show the type area: `icon` (default), `text`, or `both`. Skin value wins over the plugin Display setting when set to a valid mode. |
+| `playinfo.type.fontsize` | Point size for type text (`text` / `both` / missing-icon fallback). Skin-only. If omitted: `min(samplerate style size, max(10, 0.45 * type height))`. Uses the same font face as the samplerate field. |
 | `playinfo.samplerate.color` | RGB colour (`r,g,b`) for the samplerate text only. Optional; if omitted it falls back to `playinfo.type.color` (existing skins are unchanged). The format icon always uses `playinfo.type.color`. |
+
+**Display modes**
+
+| Mode | Behaviour |
+|------|-----------|
+| `icon` | Format icon only (default; same as older skins). If no icon file exists, shows the full text label centered in the type rectangle. |
+| `text` | Text label only (codecs UPPERCASE such as FLAC, MP3, DSD; services in proper case such as Tidal, Qobuz, Spotify, Webradio). |
+| `both` | Icon on the left, text on the right inside `playinfo.type.dimension`, 3px gap, text clipped if too wide. |
+
+**Precedence for mode:** valid `playinfo.type.mode` in this meter section, else valid `playinfo.type.mode` in `config.txt` `[current]` (plugin Display setting), else `icon`.
 
 **Custom format icons (per skin):** place files in the meter folder under `format-icons/`:
 
@@ -473,14 +487,15 @@ MyMeter/format-icons/wav.png
 MyMeter/format-icons/mp3.png
 ```
 
-Resolution order for a given type (e.g. `flac`):
+Resolution order for a given type key (e.g. `flac`):
 
-1. `<meter_folder>/format-icons/{fmt}.png` (authored colours preserved — not tinted)
-2. `<meter_folder>/format-icons/{fmt}.svg` (tinted with `playinfo.type.color`)
-3. Plugin / Volumio stock SVG (existing behaviour)
-4. Short text fallback (`flac` → `flac`)
+1. `<meter_folder>/format-icons/{key}.png` (authored colours preserved — not tinted)
+2. `<meter_folder>/format-icons/{key}.svg` (tinted with `playinfo.type.color`)
+3. Plugin-local `format-icons/{key}.svg` (any key)
+4. Volumio stock SVG under `/volumio/http/www3/app/assets-common/format-icons/`
+5. Full text label fallback (centered)
 
-Omit the skin files and behaviour is unchanged.
+Omit the skin files and icon mode behaviour stays the same aside from the improved text fallback.
 
 ### Time Display
 
