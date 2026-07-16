@@ -266,8 +266,9 @@ Notes:
   `fanart.pos` and `fanart.dimension`. It only renders when the user also turns on
   **Artist fanart slideshow** in the plugin's **Themes & Artwork** settings (a master
   switch). This keeps shipped skins quiet unless the listener opts in.
-- The change interval, the transition (none / fade / merge) and its duration, and the
-  fanart.tv key mode/key are **global** plugin settings, not skin keys. See the
+- The change interval, the transition (none / fade / merge) and its duration, the
+  fanart.tv key mode/key, and the **per-artist image cap** (default 30; optional
+  unlimited with a crash-risk warning) are **global** plugin settings, not skin keys. See the
   [Plugin Settings — Themes & Artwork](Plugin-Settings#themes--artwork). Transitions
   apply to `background` z-order fanart only.
 - `background` z-order is the usual choice for a full-screen artist backdrop behind

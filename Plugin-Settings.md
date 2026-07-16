@@ -39,6 +39,7 @@ so a normal Apply never deletes anything).
 | Fanart order | Sequential / Random | Sequential | **Sequential** follows filename order. **Random** picks a different image each advance. The current image is kept when random meter mode switches skins (same artist). |
 | Fanart transition | None / Fade / Merge | None | How the slideshow changes between images (background-area fanart only). |
 | Transition duration | 50–3000 ms | 600 | Length of the fanart transition. |
+| Unlimited fanart images per artist | On/Off | **Off** | Default keeps a safe **30 images per artist** cap. When On, that cap is removed. **Can crash Peppy Screensaver or Volumio** (RAM/CPU, especially on Raspberry Pi). Apply shows a confirmation warning; Cancel leaves the safe limit. Host setting — also affects Peppy Remote clients that load fanart from the host. Toggling clears the fanart cache; if images still look wrong, use **Clear fanart cache** and restart the screensaver. |
 
 ### Theme Gallery
 
@@ -105,11 +106,11 @@ Put a **`fanart` folder inside the artist's folder** in your music library and d
 ```
 
 - **Where:** `…/<Artist>/fanart/` — at the **artist** level, next to the album folders. **Not** `…/<Artist>/<Album>/fanart/`.
-- **Formats:** `.jpg`, `.jpeg`, `.png`, `.webp` (up to 30 images).
+- **Formats:** `.jpg`, `.jpeg`, `.png`, `.webp`. By default the plugin uses at most **30 images per artist**. To remove that cap, enable **Unlimited fanart images per artist** in Themes & Artwork (confirmation warns that this **can crash** the screensaver / device). Use at your own risk.
 - **Order:** shown in filename order — name them `01`, `02`, `03`… to control the sequence.
 - **Priority:** if this folder exists for the artist, it is used **instead of** fanart.tv.
 - **Scope:** works for library / NAS / USB file playback (it needs the track's folder). Web radio and streaming have no folder, so they fall back to fanart.tv / Volumio art.
-- **Remote displays:** work too — the server resolves the folder and streams the images; nothing to set up on the client.
+- **Remote displays:** work too — the host resolves the folder and streams the images; the unlimited-images setting is on the host and applies to remotes automatically.
 - **Alternative (device, name‑keyed):** `/data/albumart/personal/artist/<Artist>/` — handy when there's no library folder (e.g. for streamed artists), but the `fanart` folder next to your music is the easiest.
 
 - **fanart.tv key mode**:

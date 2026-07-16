@@ -71,6 +71,19 @@ journalctl -u volumio -f | grep -i peppy
 - Restart Volumio service
 - Manual test: `./run_peppymeter.sh`
 
+### Screensaver dies / OOM with fanart
+
+**Symptoms:** Peppy Screensaver freezes, exits, or Volumio becomes unresponsive while artist fanart is enabled — especially on Raspberry Pi or other low-RAM devices.
+
+**Likely cause:** **Unlimited fanart images per artist** is On in Themes & Artwork. Without the default 30-image cap, large artist folders can exhaust RAM/CPU.
+
+**Fix:**
+1. Turn **Unlimited fanart images per artist** **Off** and Apply.
+2. Use **Clear fanart cache** in the same section (or rely on the automatic clear when toggling the switch).
+3. Restart the screensaver / Volumio if the device is still struggling.
+
+Leave the unlimited switch Off unless you accept the crash risk on your hardware.
+
 ### Black Screen
 
 **Symptoms:** Screen goes black, nothing displays
