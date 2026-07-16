@@ -397,7 +397,8 @@ playinfo.artist.maxwidth = 441
 playinfo.album.pos = 830,123,bold
 playinfo.album.color = 255,255,255
 playinfo.album.maxwidth = 441
-playinfo.center = False
+playinfo.align = left
+# Legacy alias (still supported): playinfo.center = True  → same as align = center
 ```
 
 | Parameter | Description |
@@ -405,7 +406,8 @@ playinfo.center = False
 | `playinfo.*.pos` | Position x,y,style (style: bold/regular/light/italic) |
 | `playinfo.*.color` | RGB color r,g,b |
 | `playinfo.*.maxwidth` | Maximum width before scrolling |
-| `playinfo.center` | Center text: `True` or `False` |
+| `playinfo.align` | Text alignment inside the box: `left` (default), `center`, or `right`. Applies when the text fits; scrolling overflow still clips from the left. |
+| `playinfo.center` | **Legacy.** `True` = same as `playinfo.align = center` when `align` is unset. Prefer `playinfo.align`. |
 
 **Font style values:** the position style field accepts `light`, `regular`, `bold`, or `italic`. `italic` uses the dedicated italic face (`font.italic`, defaulting to `PeppyFont-Italic.ttf`): genuine italics for Latin/Cyrillic/Greek and upright for scripts that have no italic (CJK, Arabic, Indic, etc.). If no italic face is installed, `italic` falls back to the regular font. The italic size is set by `font.size.italic` (defaults to `font.size.regular`) — note `font.italic` is the **font file path**, not a size.
 
