@@ -1014,6 +1014,10 @@ progress.slider.tip = progress_tip.png
 progress.slider.orientation = horizontal
 progress.slider.travel = 0,470
 progress.slider.tip.offset = 0,0
+progress.fill.color = 0,200,255
+progress.fill.width = 8
+progress.fill.offset = 0,0
+progress.fill.radius = 4
 ```
 
 | Parameter | Description |
@@ -1022,6 +1026,10 @@ progress.slider.tip.offset = 0,0
 | `progress.slider.tip` | Tip/handle image (required for image-based) |
 | `progress.slider.travel` | Pixel range start,end for tip movement |
 | `progress.slider.tip.offset` | Tip anchor offset x,y |
+| `progress.fill.color` | **Optional.** RGB fill/tail behind the tip (parity with `volume.fill.color`). Omit = no fill. |
+| `progress.fill.width` | **Optional.** Fill thickness (cross-axis). Defaults to tip size. |
+| `progress.fill.offset` | **Optional.** `dx,dy` nudge of the fill. Default `0,0`. |
+| `progress.fill.radius` | **Optional.** Rounded fill ends in pixels (`0` = square, default). Same meaning as `volume.fill.radius`. |
 
 Travel calculation is identical to volume slider - see [Volume Slider Travel](#image-based-slider-fader) for detailed explanation and diagrams.
 
