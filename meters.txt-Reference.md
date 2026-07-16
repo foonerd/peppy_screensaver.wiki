@@ -318,17 +318,26 @@ reel.rotation.speed = 1.5
 reel.direction = ccw
 ```
 
+Album-folder art on a reel (same comma syntax as `vinyl.filename`):
+
+```ini
+# Prefer cdart.png from the playing track's folder; fall back to the theme reel PNG
+reel.left.filename = cdart.png,reel_left.png
+```
+
 | Parameter | Description |
 |-----------|-------------|
-| `reel.left.filename` | Left reel PNG file |
+| `reel.left.filename` | Left reel image. Forms: (1) `theme.png` = theme only; (2) `cdart.png,theme.png` = album-folder file first, theme fallback; (3) `,theme.png` = theme only |
 | `reel.left.pos` | Left reel top-left position x,y |
 | `reel.left.center` | Left reel rotation center x,y |
-| `reel.right.filename` | Right reel PNG file |
+| `reel.right.filename` | Right reel image (same forms as left) |
 | `reel.right.pos` | Right reel top-left position x,y |
 | `reel.right.center` | Right reel rotation center x,y |
 | `reel.rotation.speed` | Rotation speed in RPM |
 | `reel.direction` | Rotation direction: `cw` or `ccw` |
 | `spool.adaptive` | Adaptive spool speeds: `true` or `false` (overrides global) |
+
+When an album source is set, the image is loaded from the track folder (or via the host vinyl endpoint on remotes), scaled to the theme reel size, and swapped on track change. Existing single-filename skins are unchanged.
 
 ### Adaptive Spool Speeds
 

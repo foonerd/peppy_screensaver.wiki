@@ -321,7 +321,7 @@ meter.type = linear
 config.extend = True
 bgr.filename = cassette_bgr.png
 
-# Reels
+# Reels (theme only)
 reel.left.filename = reel.png
 reel.left.pos = 100,150
 reel.left.center = 150,200
@@ -330,7 +330,12 @@ reel.right.pos = 300,150
 reel.right.center = 350,200
 reel.rotation.speed = 2.0
 reel.direction = ccw
+
+# Optional: album-folder cdart on a reel (vinyl-like comma syntax)
+# reel.left.filename = cdart.png,reel.png
 ```
+
+Text alignment: `playinfo.align = left|center|right` (legacy `playinfo.center = True` still works for center). Progress image sliders support `progress.fill.*` including `progress.fill.radius` (same as volume fill).
 
 ## Adding Playback Indicators
 
