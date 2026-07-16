@@ -457,6 +457,7 @@ playinfo.type.color = 204,176,97
 playinfo.type.dimension = 53,53
 playinfo.type.mode = icon
 playinfo.type.fontsize = 18
+playinfo.type.align = center
 playinfo.samplerate.pos = 1030,300,bold
 playinfo.samplerate.maxwidth = 100
 playinfo.samplerate.color = 180,180,180
@@ -478,23 +479,26 @@ playinfo.type.fontsize = 18
 | `playinfo.type.color` | RGB colour (`r,g,b`) for the format/type text and **SVG** icon tint. |
 | `playinfo.type.mode` | How to show the type area: `icon` (default), `text`, or `both`. Skin value wins over the plugin Display setting when set to a valid mode. |
 | `playinfo.type.fontsize` | Point size for type text (`text` / `both` / missing-icon fallback). Skin-only. Uses the same font face as the samplerate field. If set, that size wins. If omitted and a real type box exists: `min(samplerate style size, max(10, 0.45 * type height))`. If omitted and there is no real box (`text` mode without dimension): samplerate style size. |
+| `playinfo.type.align` | Horizontal align inside a real type box: `left`, `center` (default), or `right`. Skin-only. Applies to icon, text, and both (both fills the box so align is a no-op). Does **not** inherit `playinfo.align` / `playinfo.center`. Ignored when there is no real dimension (text at `pos` stays left-aligned at that point). |
 | `playinfo.samplerate.color` | RGB colour (`r,g,b`) for the samplerate text only. Optional; if omitted it falls back to `playinfo.type.color` (existing skins are unchanged). The format icon always uses `playinfo.type.color`. |
 
 **`playinfo.type.dimension` by mode**
 
 | Mode | `pos` | `dimension` |
 |------|-------|-------------|
-| `text` | Required | **Optional.** Omit it for a label that auto-sizes like a time field (drawn at the top-left of `pos`). If you set a real box (for example `53,53`), the label is centered in that box. `1,1` is treated as "no box" (same as omitting); you do not need `1,1` as a workaround. |
+| `text` | Required | **Optional.** Omit it for a label that auto-sizes like a time field (drawn at the top-left of `pos`). If you set a real box (for example `53,53`), the label is clipped to that box and aligned with `playinfo.type.align` (default center). `1,1` is treated as "no box" (same as omitting); you do not need `1,1` as a workaround. |
 | `icon` | Required | **Required.** A real width and height. Missing or `1,1` means no type draw (the plugin will not invent a box). |
 | `both` | Required | **Required.** Same as `icon`. |
+
+**Clip-to-box (real dimension):** when a real `playinfo.type.dimension` is set, the type clear area stays that fixed rectangle. Text (including missing-icon fallback) is clipped to the box width and height so paint never spills outside the clear. Icons are already scaled to fit inside the box. The box size does not grow with the label.
 
 **Display modes**
 
 | Mode | Behaviour |
 |------|-----------|
-| `icon` | Format icon only (default; same as older skins). If no icon file exists, shows the full text label centered in the type rectangle. |
-| `text` | Text label only (codecs UPPERCASE such as FLAC, MP3, DSD; services in proper case such as Tidal, Qobuz, Spotify, Webradio). Without a real dimension: blit at `pos` and clear/blit using the label size. With a real dimension: center in the box. |
-| `both` | Icon on the left, text on the right inside `playinfo.type.dimension`, 3px gap, text clipped if too wide. |
+| `icon` | Format icon only (default; same as older skins). Icon is scaled to fit the box, then aligned with `playinfo.type.align`. If no icon file exists, shows the text label clipped to the box and aligned the same way. |
+| `text` | Text label only (codecs UPPERCASE such as FLAC, MP3, DSD; services in proper case such as Tidal, Qobuz, Spotify, Webradio). Without a real dimension: blit at `pos` and clear/blit using the label size. With a real dimension: clip to the box, then align with `playinfo.type.align` (default center). |
+| `both` | Icon on the left, text on the right inside `playinfo.type.dimension`, 3px gap, text clipped if too wide. Surface fills the box so `playinfo.type.align` has no visible effect. |
 
 **Precedence for mode:** valid `playinfo.type.mode` in this meter section, else valid `playinfo.type.mode` in `config.txt` `[current]` (plugin Display setting), else `icon`.
 
@@ -512,7 +516,7 @@ Resolution order for a given type key (e.g. `flac`):
 2. `<meter_folder>/format-icons/{key}.svg` (tinted with `playinfo.type.color`)
 3. Plugin-local `format-icons/{key}.svg` (any key)
 4. Volumio stock SVG under `/volumio/http/www3/app/assets-common/format-icons/`
-5. Full text label fallback (centered)
+5. Full text label fallback (clipped to the box when a real dimension is set, then aligned with `playinfo.type.align`)
 
 Omit the skin files and icon mode behaviour stays the same aside from the improved text fallback.
 
