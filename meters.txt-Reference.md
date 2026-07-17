@@ -679,8 +679,8 @@ Indicators display Volumio playback control states. All indicators require `conf
 |-----------|--------|--------|
 | Volume | 0-100 | `pushState.volume` |
 | Mute | on/off | `pushState.mute` |
-| Shuffle | off/shuffle/infinity | `pushState.random` + infinity event |
-| Repeat | off/all/single | `pushState.repeat` + `repeatSingle` |
+| Shuffle | off/shuffle (+ legacy infinity) | `pushState.random` (+ infinity event, legacy only) |
+| Repeat | off/all/single (+ optional infinity) | `pushState.repeat` + `repeatSingle` + infinity event |
 | Play/Pause/Stop | play/pause/stop | `pushState.status` |
 | Progress | 0-100% | `pushState.seek` / `duration` |
 
@@ -741,9 +741,14 @@ mute.icon.glow.color = 64,64,64,255,0,0,255,128,0
 
 ### Shuffle Indicator
 
-Shuffle has 3 states: off (0), shuffle (1), infinity (2).
+Shuffle has 2 states: off (0), shuffle (1). It reflects `pushState.random`.
 
-LED mode (9 color values for 3 states):
+An optional 3rd state (infinity) exists for backward compatibility. Infinity is only
+shown on shuffle when the repeat indicator does **not** provide a 4th (infinity) state.
+Volumio's transport cycles infinity as part of the **repeat** control (see below), so
+new skins should put infinity on repeat and leave shuffle as a simple off/on control.
+
+LED mode (9 values for 3 states; the 3rd is the legacy infinity state):
 
 ```ini
 shuffle.pos = 50,720
@@ -752,33 +757,44 @@ shuffle.led.shape = circle
 shuffle.led.color = 64,64,64,0,200,255,200,0,200
 ```
 
-Icon mode:
+Icon mode (2 filenames recommended; a 3rd infinity icon is legacy only):
 
 ```ini
 shuffle.pos = 50,720
-shuffle.icon = shuffle_off.png,shuffle_on.png,shuffle_infinity.png
+shuffle.icon = shuffle_off.png,shuffle_on.png
 ```
 
 | Parameter | Description |
 |-----------|-------------|
-| `shuffle.led.color` | 9 values: off_rgb, shuffle_rgb, infinity_rgb |
-| `shuffle.icon` | 3 filenames: off.png,on.png,infinity.png |
+| `shuffle.led.color` | 9 values: off_rgb, shuffle_rgb, infinity_rgb (infinity is legacy; prefer repeat for infinity) |
+| `shuffle.icon` | 2 filenames: off.png,on.png (a 3rd infinity.png is legacy only) |
 
 ### Repeat Indicator
 
-Repeat has 3 states: off (0), all (1), single (2).
+Repeat has 3 states: off (0), all (1), single (2), and an **optional 4th state**:
+infinity (3). Volumio cycles the repeat control off -> all -> single -> infinity, so
+providing a 4th repeat state makes Peppy match Volumio exactly. If you provide only 3
+states, behaviour is unchanged and infinity falls back to the shuffle indicator (legacy).
 
 ```ini
 repeat.pos = 50,760
 repeat.led = 16,16
 repeat.led.shape = circle
-repeat.led.color = 64,64,64,0,255,0,255,200,0
+# 9 values = off/all/single; 12 values adds infinity
+repeat.led.color = 64,64,64,0,255,0,255,200,0,0,200,255
+```
+
+Icon mode with infinity:
+
+```ini
+repeat.pos = 50,760
+repeat.icon = repeat_off.png,repeat_all.png,repeat_single.png,repeat_infinity.png
 ```
 
 | Parameter | Description |
 |-----------|-------------|
-| `repeat.led.color` | 9 values: off_rgb, all_rgb, single_rgb |
-| `repeat.icon` | 3 filenames: off.png,all.png,single.png |
+| `repeat.led.color` | 9 values: off_rgb, all_rgb, single_rgb (12 values adds infinity_rgb) |
+| `repeat.icon` | 3 filenames: off.png,all.png,single.png (add a 4th for infinity) |
 
 ### Play/Pause/Stop Indicator
 
