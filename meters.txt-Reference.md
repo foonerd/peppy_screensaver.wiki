@@ -829,6 +829,7 @@ volume.bg.color = 40,40,40
 | `volume.color` | Fill color r,g,b (0-255 each) |
 | `volume.bg.color` | Background color r,g,b |
 | `volume.slider.orientation` | `vertical` or `horizontal` (optional, auto-detected from dim) |
+| `volume.fill.radius` | **Optional.** Corner radius in pixels for rounded ends on the procedural bar (rounds both background and fill). `0` = square (default). Same key used for the image-slider tail. |
 
 **Orientation Detection**
 
@@ -1032,6 +1033,7 @@ progress.color = 0,200,255
 progress.bg.color = 40,40,40
 progress.border = 1
 progress.border.color = 100,100,100
+progress.fill.radius = 3
 ```
 
 | Parameter | Description |
@@ -1043,6 +1045,9 @@ progress.border.color = 100,100,100
 | `progress.bg.color` | Background color r,g,b |
 | `progress.border` | Border width (0 = no border) |
 | `progress.border.color` | Border color r,g,b |
+| `progress.fill.radius` | **Optional.** Corner radius in pixels for rounded ends on the procedural bar (rounds both the background and the fill). `0` = square (default). A radius of about half the bar height gives a capsule/pill shape. This is the same key used for the image-slider tail; on a plain bar (no `progress.slider.tip`) it rounds the bar itself. |
+
+**Rounded ends:** the procedural bar honours `progress.fill.radius`. This works on a plain bar that uses `progress.head.image` (a head icon on a bar) as well as a bar with no head. It does not require `progress.slider.tip`. pygame clamps the radius to the drawn rectangle, so at low progress the narrow fill rounds automatically.
 
 #### Vertical Slider
 
