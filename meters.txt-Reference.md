@@ -739,14 +739,51 @@ mute.icon.glow.color = 64,64,64,255,0,0,255,128,0
 
 **Backward Compatibility:** If only 2 states are provided (6 color values or 2 icons), the zero state will use the on state appearance (clamped to highest available state).
 
+### Infinity: where it belongs (read this first)
+
+Volumio cycles **repeat** as: off → all → single → **infinity**.
+Shuffle / random is a separate control.
+
+Peppy follows that. Where the ∞ icon appears depends only on your `meters.txt`:
+
+| Skin setup | Where ∞ appears when Volumio is in infinity mode | Result |
+|------------|---------------------------------------------------|--------|
+| **Correct (recommended)** — 4th file on `repeat.icon` (or 12 LED colours on repeat) | On the **repeat** slot | One icon changes. Shuffle stays off/on only. Clean. |
+| **Legacy** — only 3 repeat icons, and a 3rd file on `shuffle.icon` | On the **shuffle** slot | ∞ replaces shuffle, while **repeat can still show All or Single**. Looks like two modes at once / “wrong layers”. |
+
+**Rule of thumb:** put infinity on **repeat**. Leave shuffle as two icons (off, on).
+
+#### Example A — correct (matches Volumio)
+
+```ini
+shuffle.pos = 420,223
+shuffle.icon = shuffle_off.png,shuffle_on.png
+
+repeat.pos = 344,223
+repeat.icon = repeat_off.png,repeat_all.png,repeat_single.png,repeat_infinity.png
+```
+
+When Volumio enters infinity: only the repeat icon becomes ∞. Shuffle is unchanged unless random is on.
+
+#### Example B — legacy (looks like a layer bug, but is config)
+
+```ini
+shuffle.pos = 1343,343
+shuffle.icon = shuffle_off.png,shuffle_on.png,shuffle_infinity.png
+
+repeat.pos = 1200,343
+repeat.icon = repeat_off.png,repeat_all.png,repeat_single.png
+```
+
+When Volumio enters infinity: the **shuffle** icon becomes ∞, and the **repeat** icon can still show All or Single next to it. That is expected legacy behaviour, not a compositor failure.
+
+If you already shipped Example B, fix the skin: move the infinity PNG to `repeat.icon` as the 4th filename, and drop it from `shuffle.icon`.
+
 ### Shuffle Indicator
 
 Shuffle has 2 states: off (0), shuffle (1). It reflects `pushState.random`.
 
-An optional 3rd state (infinity) exists for backward compatibility. Infinity is only
-shown on shuffle when the repeat indicator does **not** provide a 4th (infinity) state.
-Volumio's transport cycles infinity as part of the **repeat** control (see below), so
-new skins should put infinity on repeat and leave shuffle as a simple off/on control.
+An optional 3rd state (infinity) exists only for **old skins** (see [Infinity: where it belongs](#infinity-where-it-belongs-read-this-first)). Infinity is shown on shuffle **only** when repeat does not provide a 4th state. New skins must not use a 3rd shuffle icon for infinity.
 
 LED mode (9 values for 3 states; the 3rd is the legacy infinity state):
 
@@ -772,9 +809,8 @@ shuffle.icon = shuffle_off.png,shuffle_on.png
 ### Repeat Indicator
 
 Repeat has 3 states: off (0), all (1), single (2), and an **optional 4th state**:
-infinity (3). Volumio cycles the repeat control off -> all -> single -> infinity, so
-providing a 4th repeat state makes Peppy match Volumio exactly. If you provide only 3
-states, behaviour is unchanged and infinity falls back to the shuffle indicator (legacy).
+infinity (3). That 4th state is how Peppy matches Volumio’s repeat cycle. See
+[Infinity: where it belongs](#infinity-where-it-belongs-read-this-first).
 
 ```ini
 repeat.pos = 50,760
@@ -784,7 +820,7 @@ repeat.led.shape = circle
 repeat.led.color = 64,64,64,0,255,0,255,200,0,0,200,255
 ```
 
-Icon mode with infinity:
+Icon mode with infinity (recommended):
 
 ```ini
 repeat.pos = 50,760
@@ -794,7 +830,7 @@ repeat.icon = repeat_off.png,repeat_all.png,repeat_single.png,repeat_infinity.pn
 | Parameter | Description |
 |-----------|-------------|
 | `repeat.led.color` | 9 values: off_rgb, all_rgb, single_rgb (12 values adds infinity_rgb) |
-| `repeat.icon` | 3 filenames: off.png,all.png,single.png (add a 4th for infinity) |
+| `repeat.icon` | 3 filenames: off.png,all.png,single.png — **add a 4th** (`repeat_infinity.png`) for Volumio infinity |
 
 ### Play/Pause/Stop Indicator
 

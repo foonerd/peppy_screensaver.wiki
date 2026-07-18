@@ -432,6 +432,8 @@ progress.slider.travel = 0,470
 
 See [[meters.txt-Reference]] for complete indicator parameter documentation.
 
+**Infinity (∞):** Volumio cycles infinity on the **repeat** control, not shuffle. Put a 4th file on `repeat.icon` (off, all, single, infinity). Leave `shuffle.icon` as two files (off, on). If you put infinity as a 3rd shuffle icon instead, Peppy still shows All/Single on repeat while ∞ appears on shuffle - that looks like a layer bug but is skin config. Full examples: [[meters.txt-Reference#infinity-where-it-belongs-read-this-first]].
+
 ## Testing Your Skin
 
 1. Copy skin folder to templates directory
