@@ -1023,6 +1023,7 @@ volume.arc.angle.end = -45
 - Radius = (min(dim.width, dim.height) - arc.width) / 2
 - Arc fills from angle.start toward angle.end as volume increases
 - Uses same angle convention as knob (0 = right, positive = counterclockwise)
+- Stroke is drawn as a solid filled annular sector (not a gappy thick `pygame.draw.arc`), so the color stays uniform at any `arc.width`
 
 **Common Presets**
 
