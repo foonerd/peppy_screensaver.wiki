@@ -95,7 +95,7 @@ The restore process:
 4. Reloads all in-memory caches so the plugin sees the restored values
    immediately.
 5. Re-applies derived state from the restored config: alsa pipeline,
-   display port, Spotify redirect, Airplay redirect, SMB template
+   display port, Spotify or Soloist metering, Airplay redirect, SMB template
    permissions, and the Do Not Delete Themes `.preserve` flag.
 6. Bumps the config version hash so remote clients pick up the new
    config on their next sync.

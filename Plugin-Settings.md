@@ -9,8 +9,9 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | -------------------- | -------------------------------------------------------- |
 | ALSA Device          | Audio input source for visualization                     |
 | DSP                  | Enable DSP processing                                    |
-| Use Spotify          | Include Spotify playback                                 |
-| Use USB DAC          | Include USB DAC playback                                 |
+| Use Spotify          | Meter stock Spotify Connect (`spop`). Hidden when Soloist is the active Connect plugin |
+| Use Soloist          | Meter Soloist Connect on DSD native. Hidden when stock Spotify Connect is active. Modular already meters `pcm.volumio` |
+| Use USB DAC          | Include USB DAC playback (stock Spotify Connect only)    |
 | Use Airplay          | Include Airplay playback                                 |
 | Timeout              | Idle timeout (seconds) before screensaver activates      |
 | Meter                | Select active meter skin                                 |
@@ -20,6 +21,8 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | Start/Stop Animation | Enable fade animation on start/stop                      |
 | Smooth Buffer        | Audio smoothing buffer size                              |
 | Needle Cache         | Cache rotated needle images (reduces CPU, uses more RAM) |
+
+**Spotify Connect and Soloist are exclusive.** Enable only one music-service plugin. The Audio Source section shows that plugin's meter switch. If both are started, Peppy hides both switches and will not rewrite either Spotify ALSA path until one is disabled.
 
 
 ## Themes & Artwork
@@ -276,6 +279,8 @@ Prevents screen flicker during track changes by keeping the display running brie
 
 - **Freeze**: Shows track time at moment of pause (default)
 - **Countdown**: Shows time until display turns off (orange color)
+
+Soloist (and stock Spotify Connect) sessions stay `volatile: true` for the whole session. Pause is still a genuine persist: the host keeps `/tmp/peppy_persist` so freeze/countdown work, including on turntable skins. The file is cleared on volatile stop or handoff, not on pause.
 
 **Time fonts:** Position and color for time remaining, elapsed, and total are set in the plugin; **font and font size** for each of the three time fields are configured per theme in `meters.txt` (`time.remaining.font`, `time.remaining.fontsize`, and the same for elapsed and total). If not set, each field uses the global `font.size.digi` and the default digi TTF. See the [meters.txt reference — Time Display](meters.txt-Reference#time-display) for full control and backward compatibility.
 

@@ -92,7 +92,7 @@ When **Trace** level is selected, component switches appear. Each controls detai
 | High CPU usage | Frame |
 | Slow startup | Initialization |
 | Track change issues | Metadata, Tonearm, Fade |
-| Spotify problems | Metadata, Seek |
+| Spotify / Soloist problems | Metadata, Seek |
 | Remote client not connecting | Remote server |
 | Unknown network traffic | Remote server |
 | Remote data inspection | Remote packets |

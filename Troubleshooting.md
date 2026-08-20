@@ -254,6 +254,16 @@ playinfo.scrolling.speed = 40
 - Adjust Position X/Y manually
 - Check display resolution matches skin
 
+## Spotify Connect and Soloist
+
+Stock Spotify Connect (`spop`) and Soloist Connect cannot be metered at the same time. Enable one plugin in Volumio.
+
+- **Stock Spotify:** Use Spotify integration (and USB DAC if needed). Apply rewrites librespot YAML.
+- **Soloist, modular ALSA:** Meters already run on `pcm.volumio`. Soloist stays on `plug:volumio`.
+- **Soloist, DSD native:** Enable Soloist integration and Apply. Peppy names `pcm.spotify` as the 4-channel meter and asks Soloist to play `plug:spotify`. `pcm.Peppyalsa` stays empty so DSD remains bit-perfect.
+
+If both plugins are started, Peppy shows a conflict warning and leaves the Spotify ALSA path empty.
+
 ## x64 Spotify Configuration
 
 On x64 systems, Spotify playback with PeppyMeter requires a reduced audio buffer time. Without this change, playback may fail on pause/resume.
