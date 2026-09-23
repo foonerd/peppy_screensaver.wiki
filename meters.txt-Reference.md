@@ -451,6 +451,8 @@ If a next.*.pos is not set, that field is not shown.
 
 ### Sample Rate and Format
 
+The samplerate line shows samplerate and bit depth when Volumio sends them. When both are empty it shows bitrate, if the stream has one (`192 Kbps`). When samplerate, bit depth, and bitrate are all empty, the line is cleared.
+
 ```ini
 playinfo.type.pos = 838,285
 playinfo.type.color = 204,176,97
@@ -556,6 +558,8 @@ Each `time.*.pos` can be **x,y** or **x,y,style**. The optional third value **st
 | `time.total.fontsize` | **Optional.** Font size for total time. Omit to use `font.size.digi`. |
 
 **Backward compatibility:** Older themes that use two-value pos (`x,y`) or only set `time.remaining.pos`, `time.remaining.color`, and optionally elapsed/total pos and colors (and do **not** set any `time.*.font` or `time.*.fontsize`) behave exactly as before: all three fields use the single digital font from `font.size.digi` and the built-in DSEG7 TTF.
+
+**What is shown.** A file with a duration counts down from that duration. A source with no duration, such as internet radio, clears the countdown. The previous file's remaining time does not stay on screen. Elapsed and total follow the duration Volumio sends for the current item.
 
 **Full control:** You can set a different font and/or size for remaining, elapsed, and total. Font paths are resolved in this order: absolute path (if the value starts with `/` or is absolute), then meter folder (skin directory), then global font path. If a path is not found, the default digi font is used.
 

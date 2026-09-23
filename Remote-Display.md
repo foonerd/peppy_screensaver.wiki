@@ -131,7 +131,7 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 
 ### Version compatibility
 
-- Use the same **release** for **peppy_remote** and **PeppyMeter Screensaver** (e.g. both 3.3.2). Run `peppy_remote --version` on the client.
+- Use the same **release** for **peppy_remote** and **PeppyMeter Screensaver**. Run `peppy_remote --version` on the client.
 - The client trusts **HTTP** `getRemoteConfig` for the server plugin version, not UDP discovery alone (discovery may include **`plugin_version`**, but it can reflect other devices on the LAN).
 - The server may log **`client_version`** from remote control messages when plugin **Debug Level** is **Verbose** or higher.
 - On the Volumio device, **`PEPPY_PLUGIN_VERSION`** can override the version seen by the plugin (development only; must match the installed code).
@@ -142,7 +142,7 @@ Or double-click **PeppyMeter Remote** or **PeppyMeter Remote (Configure)** if sh
 2. **HTTP and version check**: Client waits for Volumio to answer **`getRemoteConfig`** and compares the plugin release with **peppy_remote** (unless `--skip-version-check`). Retries for up to **`--server-wait-timeout`** (default 120 s).
 3. **Handler sync**: Client fetches the handler manifest and pulls any handler/font files whose `sha256` differs from the server (integrity-checked, atomic; no-op on older servers), so it runs the same code as the server.
 4. **UDP sync screen**: Before the full meter starts, the client waits for the first UDP announcement so theme/random-meter state matches the server.
-5. **Config**: Client fetches `config.txt` via `getRemoteConfig`. Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected.
+5. **Config**: Client fetches `config.txt` via `getRemoteConfig`. Config version in discovery notifies clients when to re-fetch. Server checks for config changes at the **Config Sync Interval** (default 1 second) and immediately broadcasts when changes are detected. A theme change on the host, including an edition-tag switch (see [Plugin Settings](Plugin-Settings#edition-tag-themes)), is one of those config changes: the client reloads onto the same theme folder.
 6. **Templates**: Client mounts template skins from the server via SMB (Internal Storage), or uses local copies if configured.
 7. **Meter Levels**: Server streams audio level data via UDP (default 5580).
 8. **Spectrum Data**: Server streams FFT frequency bins via UDP (default 5581) for spectrum visualizations.

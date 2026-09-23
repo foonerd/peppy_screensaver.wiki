@@ -13,7 +13,7 @@ Settings are accessed via: Settings > Plugins > PeppyMeter Screensaver > Setting
 | Use Soloist          | Meter Soloist Connect on DSD native. Hidden when stock Spotify Connect is active. Modular already meters `pcm.volumio` |
 | Use USB DAC          | Include USB DAC playback (stock Spotify Connect only)    |
 | Use Airplay          | Include Airplay playback                                 |
-| Timeout              | Idle timeout (seconds) before screensaver activates      |
+| Timeout              | Seconds of idle time before the screensaver appears. A touch or click dismisses it, and this full timeout runs again before it returns. Pausing playback turns it off until playback resumes; the timeout then runs again. |
 | Meter                | Select active meter skin                                 |
 | Meter Position       | Window position: centered or manual coordinates          |
 | Position X/Y         | Manual position coordinates (when not centered)          |
@@ -44,6 +44,41 @@ so a normal Apply never deletes anything).
 | Fanart transition | None / Fade / Merge | None | How the slideshow changes between images (background-area fanart only). |
 | Transition duration | 50–3000 ms | 600 | Length of the fanart transition. |
 | Unlimited fanart images per artist | On/Off | **Off** | Default keeps a safe **30 images per artist** cap. When On, that cap is removed. **Can crash Peppy Screensaver or Volumio** (RAM/CPU, especially on Raspberry Pi). Apply shows a confirmation warning; Cancel leaves the safe limit. Host setting — also affects Peppy Remote clients that load fanart from the host. Toggling clears the fanart cache; if images still look wrong, use **Clear fanart cache** and restart the screensaver. |
+| Active meter folder | dropdown | the folder already in use | Home theme. This is the theme used when no edition tag matches. Picking a folder here, or in Browse themes, saves it as home. |
+| Edition tag themes | text | (empty) | Maps a bracket tag in the album or folder name to a theme folder. Empty means the home theme stays on every album. See below. |
+
+### Edition tag themes
+
+Use this when different editions of your library should open different themes. A vinyl rip can show a turntable theme and a tape rip a cassette theme, without changing the home theme by hand.
+
+The list starts empty. While it is empty the plugin does not change themes on its own.
+
+**Rules.** Separate entries with commas or with new lines:
+
+```
+Vinyl=1920x1080_name_Vinyl, Tape=1920x1080_name_Tape, SACD=1920x1080_name_Sacd
+```
+
+The left side is the text inside the brackets. Matching ignores case, so `Tape` and `tape` are the same rule. The right side is the theme folder name, exactly as Browse themes lists it. The folder has to already be installed. If it is missing, the plugin keeps the home theme and writes a log line. A rule whose folder contains `/` or `..` is ignored.
+
+**Which name is read.** At the start of playback the plugin looks at the album name first, then at the folder that contains the file. It uses the last `[...]` group in that name. Anything after the closing bracket is ignored.
+
+| Name | Tag that is used |
+| ---- | ---------------- |
+| `The Dark Side Of The Moon [Vinyl]` | Vinyl |
+| `Meddle [Tape] 1971` | Tape |
+| `Animals [Vinyl] DSD128 2016` | Vinyl |
+| `[1973] The Dark Side Of The Moon [SACD] MCH` | SACD |
+| `The Dark Side Of The Moon` with the file in `[1973] The Dark Side Of The Moon [Vinyl] 2016` | Vinyl, from the folder, because the album's only bracket is `1973` and that is not a rule |
+| `Dark Side Vinyl` | none |
+
+The track title is not read. A word that is not inside brackets does not match, so `Vinyl` in the album title does not select the Vinyl theme.
+
+If the album's last bracket is one of your rules, that rule wins even when the folder name carries a different tag. If the album's last bracket is not a rule, the folder name is tried the same way. If neither matches, the running theme returns to the home folder (Active meter folder).
+
+**What changes.** A match switches the running meter and spectrum theme the same way as choosing that theme in the gallery: the meter restarts on the new folder. The Active meter folder setting is left as the home theme, so the next album with no tag comes back to it. Another track from the same album does not switch again. A remote client follows the folder change.
+
+Apply saves the list. You do not add a rule for the home theme.
 
 ### Theme Gallery
 
