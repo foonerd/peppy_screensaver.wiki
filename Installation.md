@@ -1,5 +1,7 @@
 # Installation
 
+> [Glass](https://github.com/foonerd/glass) has taken over from this plugin; see the note on the [[Home]] page before installing. The installer refuses while Glass is enabled.
+
 ## Requirements
 
 - Volumio 4.x (Bookworm-based)
